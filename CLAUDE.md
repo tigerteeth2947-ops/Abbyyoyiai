@@ -5,6 +5,13 @@
 - 2026-12-07 從 ChatGPT 版（kehe-ai-orbit-2027.compassionateaccordion1.chatgpt.site）原封搬過來，之後在這裡陸續微調。
 - 純靜態網站，沒有建置步驟：直接改檔案，GitHub Pages 會自動更新。
 
+## 已定案（使用者 2026-12-14）
+- 講者：YoYi 全部主講，Abby 台下輔助。
+- 暫時**不**連到 YoYi AI 教室（yoyifinance.github.io/ai-classroom）和 IG，不導流。
+- 星球 3（客戶管理）要改成 YoYi AI 教室課程 01 的**雲端版**（Claude 電腦版＋Google Drive／Sheets 連接器＋CLAUDE.md＋定期提醒），不是每次重貼表格的版本。
+- Claude 畫面位置以課程 01 已用截圖確認的為準：設定＝左下角帳號名稱右邊的小齒輪；連接器＝設定 → 自訂 → 外掛程式 → 搜尋服務名稱 → 新增；排程＝主畫面左邊選單「排程任務」。
+- 方案價格（Claude Pro US$20／月、ChatGPT Plus NT$690／月）2026-12-14 查過，上課前一週再查一次。
+
 ## 檔案
 - index.html：頁面骨架（頁首選單、主視覺、星圖、結尾）。
 - content.js：課程文字內容（方案、準備清單、四顆星球的任務、提示詞）。**改文字大多改這裡。**
