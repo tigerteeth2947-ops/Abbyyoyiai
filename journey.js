@@ -12,7 +12,7 @@ const artwork={
 const launchSteps=[
  {type:'brief',art:'rocket',label:'01 · 火箭整備',name:'發射前準備',desc:'先把你的飛船裝備好：帳號、工具與課堂資料一樣都不能少。',action:'檢查火箭裝備',done:'火箭就緒'},
  {type:'schedule',art:'map',label:'02 · 航線設定',name:'課程航線',desc:'確認今天的宇宙航線、四個任務的時間與返航時刻。',action:'展開航行地圖',done:'航線已確認'},
- {type:'preface',art:'fuel',label:'03 · 燃料補給',name:'前言｜起飛前',desc:'用暖身分享、慣老闆心法與三個 AI 技巧，為火箭注入前進的燃料。',action:'開始燃料補給',done:'燃料充足'}
+ {type:'preface',art:'fuel',label:'03 · 燃料補給',name:'前言｜起飛前',desc:'暖身分享、慣老闆心法，再完成第 0 步：裝好工具、AI 助理報到、建好暫存區。',action:'開始燃料補給',done:'燃料充足'}
 ];
 function canEnterMap(){return flight.step===3&&!launching}
 function canOpenChapter(type){const i=chapters.indexOf(type);return !launching&&!landing&&(i>=0?i<=flight.step:canEnterMap())}
