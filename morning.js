@@ -119,10 +119,12 @@ ${mnImg('images/m1-github-new-repo.png?v=2','GitHub 建立儲存庫頁：名稱 
 </section>
 
 <section class="lesson-box s0-step"><h4>3　讓 Claude 連上 GitHub ${mnSelf}</h4>
-<ol><li>Claude 桌面版點左上角「&lt;/&gt;」切到 Code →「＋ 新增」</li><li>輸入框下面的「環境」選「雲端」底下的環境<br>（第一次用會請你連接 GitHub）</li><li>跳到 GitHub 時按「Authorize」授權</li><li>安裝 Claude 的 GitHub App 時<br>選「Only select repositories」→ 勾「${MN_REPO}」→「Install」</li></ol>
+<ol><li>Claude 桌面版點左上角「&lt;/&gt;」切到 Code →「＋ 新增」</li><li>輸入框下面的「環境」選「雲端」底下的環境<br>（第一次用會請你連接 GitHub）</li><li>跳到 GitHub 時按「Authorize」授權</li><li>接著安裝 Claude 的 GitHub App<br>「Repository access」選「Only select repositories」<br>按「Select repositories」→ 點「${MN_REPO}」<br>確認下面出現「${MN_REPO}」，按綠色按鈕（第一次是「Install」，之後修改是「Save」）</li></ol>
 ${mnShot('Code 環境選單選「雲端」的畫面')}
 ${mnShot('第一次連接 GitHub、授權的畫面')}
-${mnShot('安裝 Claude GitHub App，選 Only select repositories 的畫面')}
+${mnImg('images/m1-github-app-select.png','Repository access：選 Only select repositories，按 Select repositories，點 ai-daily-news','① Only select repositories　② Select repositories　③ 點 ai-daily-news')}
+${mnImg('images/m1-github-app-save.png','下面出現 ai-daily-news 後按綠色按鈕','④ 確認出現 ai-daily-news　⑤ 按綠色按鈕（第一次是 Install）')}
+<p class="subtle-note">之後想再開放或拿掉儲存庫<br>到 github.com/settings/installations → Claude →「Configure」就能改</p>
 <p class="subtle-note">只開放「${MN_REPO}」這一個儲存庫給 Claude<br>範圍比較小，比較安全</p>
 </section>
 
