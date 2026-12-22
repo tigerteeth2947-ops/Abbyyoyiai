@@ -115,7 +115,7 @@ ${mnImg('images/m1-github-signup.png','GitHub 註冊頁：電子郵件、密碼�
 <section class="lesson-box s0-step"><h4>2　建一個 GitHub 儲存庫 ${mnSelf}</h4>
 <p>「儲存庫」就是 GitHub 上的一個資料夾<br>限動圖和生圖小工具都會放在這裡</p>
 <ol><li>打開 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a></li><li>Repository name 打「${MN_REPO}」</li><li>Choose visibility 選「<b>Private</b>」（只有你自己看得到）</li><li>Add README 打開成「<b>On</b>」（一定要打開，空的儲存庫 Claude 打不開）</li><li>按右下角綠色的「Create repository」</li></ol>
-${mnImg('images/m1-github-new-repo.png','GitHub 建立儲存庫頁：名稱 ai-daily-news、Private、Add README 打開、Create repository','① 名稱打 ai-daily-news　② 選 Private　③ Add README 打開　④ Create repository')}
+${mnImg('images/m1-github-new-repo.png?v=2','GitHub 建立儲存庫頁：名稱 ai-daily-news、Private、Add README 打開、Create repository','① 名稱打 ai-daily-news　② 選 Private　③ Add README 打開　④ Create repository')}
 </section>
 
 <section class="lesson-box s0-step"><h4>3　讓 Claude 連上 GitHub ${mnSelf}</h4>
