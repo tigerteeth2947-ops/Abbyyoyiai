@@ -43,7 +43,6 @@ nameRule+
 '「暫存區」是 Claude/暫存區 這個資料夾，用來放比較大、貼不進對話框的檔案，例如剪影片的素材、從 FB 或 IG 下載的資料。我叫你看暫存區的檔案時，直接到這裡找。暫存區的檔案用完可以清掉，但刪除前一定要先問我。\n\n'+
 '做好後用一句話告訴我。';
   return {
-    s0p0:'用 Google Drive 連接器，在我的 Google 雲端硬碟最外層（我的雲端硬碟）建立一個資料夾，名稱叫「Claude」。已經有就不用再建。\n做好後用一句話告訴我。',
     s0p1:intro,s0p2:temp
   };
 }
@@ -83,12 +82,10 @@ ${s0trb('雲端硬碟把我電腦的檔案都傳上去了，怎麼停？','<ol><
 <div class="safety"><b>捷徑</b><br>Claude 主畫面左邊的選單也有「外掛程式」<br>點它可以直接跳到搜尋那一步</div>
 </section>
 
-<section class="lesson-box s0-step"><h4>0-3　打開 Code，選「Claude」資料夾 ${s0self}</h4>
-<div class="s0-ms"><p>點左上角的「&lt;/&gt;」切到 Code<br>再點左邊的「＋ 新增」</p>${s0fig(5)}</div>
-<div class="s0-ms"><p>輸入框下面左邊那顆是「環境」<br>確認選的是「這台電腦」<br>不要選「自動」或其他雲端環境<br>旁邊的資料夾先不用選</p>${s0fig(6)}</div>
-<div class="s0-ms"><h5>讓 AI 幫你建「Claude」資料夾 ${s0ai}</h5><p>AI 只碰得到你選的資料夾<br>所以先開一個專門給它用的「Claude」資料夾<br>範圍比較小，比較安全<br>把下面這段貼到輸入框，按 Enter</p>${s0prompt('s0p0','指令 0｜建立 Claude 資料夾')}<p class="subtle-note">它說建好之後<br>等大約 10 秒讓電腦同步</p></div>
-<div class="s0-ms"><h5>重新開一次，選「Claude」資料夾 ${s0self}</h5><p>再按一次左邊的「＋ 新增」<br>環境一樣選「這台電腦」<br>點旁邊的「選擇資料夾」→「開啟資料夾⋯」<br>在跳出來的視窗<br>左邊點「Google Drive」<br>進到「我的雲端硬碟」<br>點「Claude」資料夾<br>按「選擇資料夾」（Mac 是「打開」）</p>${s0fig(7)}<p class="subtle-note">選好之後<br>輸入框下面會顯示「這台電腦」和「Claude」<br>這樣就對了<br>之後每次用都是這樣開</p>
-${s0trb('找不到 Claude 資料夾？','<ol><li>不要用視窗右上角的搜尋框<br>雲端的資料夾搜不到<br>要從視窗最左邊的「Google Drive」一層一層點進去</li><li>左邊沒有 Google Drive<br>代表雲端硬碟電腦版還沒裝好或還沒登入<br>回到 0-1 裝好再試</li><li>打開 drive.google.com<br>看「我的雲端硬碟」裡有沒有 Claude<br>沒有就再貼一次指令 0</li><li>有的話等 1 分鐘讓電腦同步<br>再按視窗上方的重新整理</li></ol>')}</div>
+<section class="lesson-box s0-step"><h4>0-3　建「Claude」資料夾，打開 Code ${s0self}</h4>
+<div class="s0-ms"><h5>在 Google 雲端硬碟建「Claude」資料夾</h5><p>AI 只碰得到你選的資料夾<br>所以先開一個專門給它用的「Claude」資料夾<br>範圍比較小，比較安全</p><ol><li>打開 Finder（Windows 是檔案總管）</li><li>左邊點「Google Drive」→ 進到「我的雲端硬碟」</li><li>在空白處按右鍵 →「新增資料夾」</li><li>名稱打「Claude」</li></ol><p class="subtle-note">也可以到 drive.google.com<br>按左上角「＋ 新增」→「新資料夾」<br>名稱打「Claude」→「建立」<br>建好後等大約 10 秒讓電腦同步</p></div>
+<div class="s0-ms"><h5>打開 Code，選「Claude」資料夾</h5><p>點 Claude 左上角的「&lt;/&gt;」切到 Code<br>再點左邊的「＋ 新增」<br>輸入框下面左邊的「環境」選「這台電腦」<br>不要選「自動」或其他雲端環境<br>點旁邊的「選擇資料夾」→「開啟資料夾⋯」<br>在跳出來的視窗<br>左邊點「Google Drive」<br>進到「我的雲端硬碟」<br>點「Claude」資料夾<br>按「選擇資料夾」（Mac 是「打開」）</p>${s0fig(7)}<p class="subtle-note">選好之後<br>輸入框下面會顯示「這台電腦」和「Claude」<br>這樣就對了<br>之後每次用都是這樣開</p>
+${s0trb('找不到 Claude 資料夾？','<ol><li>不要用視窗右上角的搜尋框<br>雲端的資料夾搜不到<br>要從視窗最左邊的「Google Drive」一層一層點進去</li><li>左邊沒有 Google Drive<br>代表雲端硬碟電腦版還沒裝好或還沒登入<br>回到 0-1 裝好再試</li><li>打開 drive.google.com<br>看「我的雲端硬碟」裡有沒有 Claude<br>沒有就照上面再建一次</li><li>有的話等 1 分鐘讓電腦同步<br>再按視窗上方的重新整理</li></ol>')}</div>
 <div class="safety"><b>從這裡開始</b><br>之後每一步都只要複製指令<br>貼到 Code 的輸入框<br>按 Enter</div>
 ${s0trb('AI 做事的過程中出現紅色「失敗」？','<p>不用擔心<br>那是 AI 一邊試一邊想的過程<br>例如先看資料夾裡有沒有檔案<br>沒有就顯示「失敗」，再換別的方法做</p><p>只要看最後的結果<br>它說做完了、檔案也有建好就可以</p><p>最後的回覆說做不到<br>或你看不懂它在說什麼<br>直接問它：「剛剛哪裡失敗？要我做什麼？」</p>')}
 ${s0trb('上面出現「自動模式」的說明？','<p>那是 Claude 的通知<br>意思是它會自己判斷安全的動作直接做<br>有風險的會先擋下來<br>不用改設定，繼續就好</p>')}
