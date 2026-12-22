@@ -48,3 +48,7 @@
 .mn-sample{display:block;width:100%;max-width:640px;border-radius:12px;margin-top:8px}
 .mn-fig{margin:10px 0}.mn-fig img{display:block;width:100%;max-width:620px;height:auto;border-radius:10px;border:1px solid #ffffff20}.mn-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
 .mn-phone{max-width:340px;background:#000;border-radius:22px;padding:18px 12px;margin:10px 0}.mn-notif{background:#f3f4f6;color:#111827;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}.mn-notif .h{display:flex;justify-content:space-between;color:#6b7280;font-size:12px}
+/* 講義裡的連結要看得出來可以點（2026-12-22 YoYi 要求）：青色＋底線 */
+.dialog p a[href],.dialog li a[href],.dialog figcaption a[href],.dialog .subtle-note a[href]{color:#7FE3F5;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:600}
+.dialog p a[href]:hover,.dialog li a[href]:hover{color:var(--gold)}
+.dialog p a[href][target=_blank]::after,.dialog li a[href][target=_blank]::after{content:" ↗";font-size:.85em;text-decoration:none;display:inline-block;margin-left:2px}

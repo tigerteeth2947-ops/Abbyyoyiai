@@ -136,7 +136,7 @@ ${mnImg('images/m1-code-cloud.png','輸入框下面的執行環境選單，選�
 </svg><p class="subtle-note">示意圖：① 按綠色的 Authorize，實際畫面以 GitHub 為準</p></div>
 ${mnImg('images/m1-github-app-select.png','Repository access：選 Only select repositories，按 Select repositories，點 ai-daily-news','① Only select repositories　② Select repositories　③ 點 ai-daily-news')}
 ${mnImg('images/m1-github-app-save.png','下面出現 ai-daily-news 後按綠色按鈕','④ 確認出現 ai-daily-news　⑤ 按綠色按鈕（第一次是 Install）')}
-<p class="subtle-note">之後想再開放或拿掉儲存庫<br>到 github.com/settings/installations → Claude →「Configure」就能改</p>
+<p class="subtle-note">之後想再開放或拿掉儲存庫<br>到 <a href="https://github.com/settings/installations" target="_blank" rel="noopener">github.com/settings/installations</a> → Claude →「Configure」就能改</p>
 <p class="subtle-note">只開放「${MN_REPO}」這一個儲存庫給 Claude<br>範圍比較小，比較安全</p>
 </section>
 
