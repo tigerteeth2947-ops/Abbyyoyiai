@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>補充教學：用 AI 生成限動背景圖｜可賀團隊</title>
+<link rel="stylesheet" href="style.css?v=20261222d"><link rel="stylesheet" href="course.css?v=20261222d"><link rel="stylesheet" href="step0.css?v=20261222d">
+<style>
+body{padding:0 16px}
+.page{max-width:860px;margin:0 auto;padding:40px 0 80px}
+.page h1{font-size:clamp(28px,5vw,40px);margin:6px 0 10px}
+.page h2{font-size:22px;margin:34px 0 8px}
+.lead{color:#c9d5e6;font-size:17px;line-height:1.8}
+.sample{display:block;width:100%;max-width:720px;border-radius:12px;margin:12px 0 4px}
+.cap{font-size:13px;color:var(--muted)}
+.hf{display:block;width:100%;max-width:680px;height:auto;border-radius:10px;margin-top:10px}
+.hf .bg{fill:#fff}.hf .bar{fill:#f9fafb}.hf .ln{stroke:#e5e7eb;stroke-width:1}
+.hf .t{fill:#111827;font-family:"Noto Sans TC",system-ui,sans-serif}.hf .d{fill:#6b7280;font-family:system-ui,sans-serif}
+.hf .btn{fill:#111827}.hf .btnt{fill:#fff;font-family:system-ui,sans-serif;font-weight:700}
+.hf .sel{fill:#f3f4f6}.hf .ring{fill:none;stroke:#E8775F;stroke-width:3}.hf .dot{fill:#E8775F}.hf .dott{fill:#fff;font-weight:700;font-family:system-ui}
+.steps-mini{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.steps-mini span{background:#18273c;border:1px solid #ffffff20;padding:7px 12px;border-radius:8px;font-weight:700}
+</style></head>
+<body><div class="stars" aria-hidden="true"></div>
+<main class="page">
+<div class="eyebrow">補充教學 · 有時間再教</div>
+<h1>用 AI 生成限動背景圖</h1>
+<p class="lead">星球 1 的限動圖是 Claude 用文字和配色排出來的<br>想要有一張「跟新聞有關的照片」當背景<br>可以用 Hugging Face 的免費 AI 生圖（FLUX.1 schnell）<br>要先註冊、拿一把金鑰，大約 15～20 分鐘</p>
+
+<img class="sample" src="images/ai-image-sample.jpg" alt="左邊是 AI 生成的台北 101 夜景背景，右邊是疊上新聞標題和數字後的限動圖卡">
+<p class="cap">左：AI 生成的背景（768 × 1152）　右：疊上文字後的限動圖（1080 × 1920）</p>
+
+<div class="steps-mini"><span>1 註冊 Hugging Face</span><span>2 拿金鑰</span><span>3 讓 Claude 做生圖小工具</span><span>4 生背景、做限動圖</span></div>
+
+<section class="lesson-box s0-step"><h4>開始前先知道</h4>
+<ul>
+<li>要在<b>電腦的 Claude 桌面版</b>做，切到 Code，選「Claude」資料夾（和前言第 0 步一樣）<br>一般對話和手機 App 不能跑生圖小工具</li>
+<li>免費額度大約<b>每天 5 分鐘</b>的運算時間<br>一天生幾張沒問題，生太多會暫時用完，隔天恢復</li>
+<li>AI 常把招牌、看板上的字生成亂碼<br>所以提示詞要寫「不要文字」，生不好就重生</li>
+<li>FLUX.1 schnell 可以商用<br>另一個 FLUX.1 Krea dev 只限非商業用途，不要用</li>
+<li>圖上要標「圖片：AI 生成示意」</li>
+</ul></section>
+
+<section class="lesson-box s0-step"><h4>1　註冊 Hugging Face <span class="s0-tag self">自己按</span></h4>
+<ol><li>打開 <a href="https://huggingface.co/join" target="_blank" rel="noopener">huggingface.co/join</a></li><li>輸入 Email、設定密碼，按「Next」</li><li>填使用者名稱（英文），勾同意條款，按「Create Account」</li><li>到信箱收確認信，點信裡的連結<br><b>沒有點確認信，下一步的金鑰會拿不到</b></li></ol>
+<p class="subtle-note">免費帳號就可以，不用綁信用卡</p>
+</section>
+
+<section class="lesson-box s0-step"><h4>2　拿一把「讀取金鑰」 <span class="s0-tag self">自己按</span></h4>
+<div class="s0-ms"><p>登入後點右上角自己的頭像<br>選「Settings」<br>左邊點「Access Tokens」<br>再按「+ Create new token」</p>
+<svg class="hf" viewBox="0 0 680 280" role="img" aria-label="Hugging Face 設定頁：左邊 Access Tokens，右邊 Create new token 按鈕">
+<rect class="bg" width="680" height="280" rx="10"/><rect class="bar" width="680" height="44" rx="10"/><line class="ln" x1="0" y1="44" x2="680" y2="44"/>
+<text class="t" x="18" y="28" font-size="15" font-weight="700">🤗 Hugging Face</text><circle cx="636" cy="24" r="12" fill="#c7d2fe"/>
+<rect x="619" y="7" width="34" height="34" rx="17" class="ring"/><circle class="dot" cx="653" cy="11" r="9"/><text class="dott" x="649" y="15" font-size="11">1</text>
+<line class="ln" x1="190" y1="44" x2="190" y2="280"/>
+<text class="d" x="20" y="74" font-size="13">Profile</text><text class="d" x="20" y="102" font-size="13">Account</text><text class="d" x="20" y="130" font-size="13">Notifications</text>
+<rect class="sel" x="10" y="142" width="170" height="28" rx="6"/><text class="t" x="20" y="161" font-size="13" font-weight="700">Access Tokens</text>
+<rect x="8" y="140" width="174" height="32" rx="7" class="ring"/><circle class="dot" cx="182" cy="142" r="9"/><text class="dott" x="178" y="146" font-size="11">2</text>
+<text class="d" x="20" y="190" font-size="13">Billing</text>
+<text class="t" x="214" y="80" font-size="18" font-weight="700">Access Tokens</text>
+<text class="d" x="214" y="104" font-size="12">User Access Tokens</text>
+<rect class="btn" x="214" y="124" width="170" height="34" rx="8"/><text class="btnt" x="232" y="146" font-size="13">+ Create new token</text>
+<rect x="210" y="120" width="178" height="42" rx="10" class="ring"/><circle class="dot" cx="388" cy="122" r="9"/><text class="dott" x="384" y="126" font-size="11">3</text>
+</svg><p class="cap">示意圖：① 右上角頭像 → Settings　② Access Tokens　③ + Create new token。實際畫面以 Hugging Face 網站為準</p></div>
+
+<div class="s0-ms"><p>上面的分頁選「<b>Read</b>」（只能讀取，比較安全）<br>Token name 隨便取，例如「claude」<br>按最下面的「Create token」</p>
+<svg class="hf" viewBox="0 0 680 230" role="img" aria-label="建立金鑰頁面：選 Read，填名稱，按 Create token">
+<rect class="bg" width="680" height="230" rx="10"/>
+<text class="t" x="24" y="40" font-size="17" font-weight="700">Create new Access Token</text>
+<text class="d" x="24" y="72" font-size="12">Token type</text>
+<rect x="24" y="82" width="300" height="34" rx="8" fill="#f3f4f6"/>
+<text class="d" x="40" y="104" font-size="13">Fine-grained</text>
+<rect x="130" y="86" width="80" height="26" rx="6" fill="#fff" stroke="#d1d5db"/><text class="t" x="153" y="104" font-size="13" font-weight="700">Read</text>
+<text class="d" x="240" y="104" font-size="13">Write</text>
+<rect x="126" y="82" width="88" height="34" rx="8" class="ring"/><circle class="dot" cx="214" cy="84" r="9"/><text class="dott" x="210" y="88" font-size="11">4</text>
+<text class="d" x="24" y="146" font-size="12">Token name</text>
+<rect x="24" y="154" width="300" height="32" rx="6" fill="#fff" stroke="#d1d5db"/><text class="t" x="36" y="175" font-size="13">claude</text>
+<rect class="btn" x="520" y="174" width="130" height="34" rx="8"/><text class="btnt" x="543" y="196" font-size="13">Create token</text>
+<rect x="516" y="170" width="138" height="42" rx="10" class="ring"/><circle class="dot" cx="654" cy="172" r="9"/><text class="dott" x="650" y="176" font-size="11">5</text>
+</svg><p class="cap">示意圖：④ 選 Read　⑤ 填名稱後按 Create token</p></div>
+
+<div class="s0-ms"><p>跳出來的視窗會顯示一串 <b>hf_</b> 開頭的金鑰<br>按「Copy」複製起來<br><b>這個視窗關掉就看不到了</b><br>先貼到下面指令 A 裡</p></div>
+<div class="safety"><b>金鑰像密碼一樣</b><br>不要傳給別人、不要貼到群組<br>不小心外流的話<br>回到 Access Tokens 把它刪掉，再建一把新的</div>
+</section>
+
+<section class="lesson-box s0-step"><h4>3　讓 Claude 做生圖小工具 <span class="s0-tag ai">交給 AI</span></h4>
+<p>在 Code 選好「Claude」資料夾<br>把金鑰貼進指令 A 的【】裡，整段貼到輸入框，按 Enter<br>只要做一次，之後就能一直用</p>
+<section class="promptcard"><div class="promptbar"><span>指令 A｜建立生圖小工具</span><button type="button" class="copy" data-copy="pa">複製指令</button></div><pre id="pa">我要用 Hugging Face 的 FLUX.1 schnell 免費生圖，請幫我做一個生圖小工具：
+1. 在目前這個資料夾（Claude）裡建立「工具」資料夾，把小工具放在裡面，用這台電腦可以直接執行的方式寫。
+2. 做法：把英文提示詞用 POST 送到 https://black-forest-labs-flux-1-schnell.hf.space/gradio_api/call/infer ，內容是 {"data":[提示詞, 0, true, 寬, 高, 4]}，預設寬 768、高 1152。拿到 event_id 後，到同一個網址後面加上「/event_id」等結果，從 complete 事件裡取出圖片網址，下載存檔。
+3. 每次呼叫都要帶我的金鑰（Authorization: Bearer 金鑰）。金鑰存在這台電腦使用者資料夾裡的 .hf_token 檔案。不要存在 Claude 資料夾（會同步到雲端），不要寫進 CLAUDE.md，也不要在回覆裡把金鑰印出來。
+4. 我的金鑰是：【貼上 hf_ 開頭的金鑰】
+5. 做好後生一張測試圖，提示詞是「Taipei 101 skyline at dusk, blue hour, realistic photo, no people, no text」，存到「暫存區」，告訴我檔案在哪裡。
+6. 在 CLAUDE.md 記下：以後我說「AI 生圖」，就用「工具」資料夾裡的這個小工具。</pre></section>
+<p class="subtle-note">它跑完會說測試圖存在暫存區<br>打開 Finder → Google Drive → 我的雲端硬碟 → Claude → 暫存區 就看得到</p>
+</section>
+
+<section class="lesson-box s0-step"><h4>4　生背景、做限動圖 <span class="s0-tag ai">交給 AI</span></h4>
+<p>先照星球 1 的指令 1 讓 AI 列出 3 則新聞、選好一則<br>再貼指令 B（記得在 Code 的「Claude」資料夾裡做）</p>
+<section class="promptcard"><div class="promptbar"><span>指令 B｜AI 背景＋限動圖</span><button type="button" class="copy" data-copy="pb">複製指令</button></div><pre id="pb">用我選好的那則新聞，做一張 IG 限動圖，背景用 AI 生圖：
+1. 先寫英文的生圖提示詞：畫面和這則新聞的產業或地點有關（例如公司大樓、城市夜景、工廠），寫實新聞照片風格，黃昏或藍調時刻。一定要加上 no people, no cars, no text, no signs。
+2. 用「工具」資料夾裡的生圖小工具生成背景圖，尺寸 768 × 1152。
+3. 生好後自己看一次：主題對不對、有沒有亂碼的招牌字。有亂碼就改提示詞重生，最多 3 次。
+4. 把背景放大到 1080 × 1920 當底，加一層深色漸層讓字看得清楚，疊上標題、白話說明、日期和新聞來源，右下角放【你的 IG 帳號或品牌名稱】，角落小字標「圖片：AI 生成示意」。
+5. 存成 PNG 放在「暫存區」，給我看，再列出圖上的數字和來源讓我核對。
+6. 生圖失敗的話告訴我原因，不要自己換成網路上的照片。
+不要推薦個股，也不要預測漲跌。</pre></section>
+</section>
+
+<section class="lesson-box s0-step"><h4>遇到問題</h4>
+<details class="s0-trb"><summary>出現 error、data: null，生不出來？</summary><div><p>通常是三種情況<br>① 今天的免費額度用完了，隔天再試<br>② 金鑰沒帶到或貼錯，請它檢查 .hf_token 檔案<br>③ 那個時段太多人在用，等 30 秒再試一次</p></div></details>
+<details class="s0-trb"><summary>招牌、看板上有奇怪的字？</summary><div><p>AI 生圖很常這樣<br>跟它說「重生一張，不要任何文字和招牌」<br>還是有的話，請它把有字的地方裁掉或用漸層蓋掉</p></div></details>
+<details class="s0-trb"><summary>想每天自動生圖？</summary><div><p>要用雲端環境的排程，還要設定網路白名單和金鑰<br>步驟比較多，這堂課先不教<br>先熟悉手動生圖就好</p></div></details>
+</section>
+<p class="subtle-note">資訊分享，非投資建議。</p>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='已複製';setTimeout(()=>b.textContent='複製指令',1800)}catch{b.textContent='請手動選取複製'}});
+</script>
+</body></html>
