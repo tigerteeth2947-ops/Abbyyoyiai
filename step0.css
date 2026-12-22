@@ -47,3 +47,4 @@
 .mn-flow b{color:var(--gold)}
 .mn-sample{display:block;width:100%;max-width:640px;border-radius:12px;margin-top:8px}
 .mn-fig{margin:10px 0}.mn-fig img{display:block;width:100%;max-width:620px;height:auto;border-radius:10px;border:1px solid #ffffff20}.mn-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}
+.mn-phone{max-width:340px;background:#000;border-radius:22px;padding:18px 12px;margin:10px 0}.mn-notif{background:#f3f4f6;color:#111827;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}.mn-notif .h{display:flex;justify-content:space-between;color:#6b7280;font-size:12px}

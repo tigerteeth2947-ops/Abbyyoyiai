@@ -119,9 +119,21 @@ ${mnImg('images/m1-github-new-repo.png?v=2','GitHub 建立儲存庫頁：名稱 
 </section>
 
 <section class="lesson-box s0-step"><h4>3　讓 Claude 連上 GitHub ${mnSelf}</h4>
-<ol><li>Claude 桌面版點左上角「&lt;/&gt;」切到 Code →「＋ 新增」</li><li>輸入框下面的「環境」選「雲端」底下的環境<br>（第一次用會請你連接 GitHub）</li><li>跳到 GitHub 時按「Authorize」授權</li><li>接著安裝 Claude 的 GitHub App<br>「Repository access」選「Only select repositories」<br>按「Select repositories」→ 點「${MN_REPO}」<br>確認下面出現「${MN_REPO}」，按綠色按鈕（第一次是「Install」，之後修改是「Save」）</li></ol>
-${mnShot('Code 環境選單選「雲端」的畫面')}
-${mnShot('第一次連接 GitHub、授權的畫面')}
+<ol><li>Claude 桌面版點左上角「&lt;/&gt;」切到 Code →「＋ 新增」</li><li>輸入框下面原本寫「本機」的按鈕，改選「<b>雲端</b>」</li><li>點旁邊的「從頭開始」→「存放庫」<br>第一次會請你連接 GitHub（或點最下面的「管理 GitHub 存取權」）</li><li>跳到 GitHub 時按綠色的「Authorize」授權</li><li>接著安裝 Claude 的 GitHub App<br>「Repository access」選「Only select repositories」<br>按「Select repositories」→ 點「${MN_REPO}」<br>確認下面出現「${MN_REPO}」，按綠色按鈕（第一次是「Install」，之後修改是「Save」）</li></ol>
+${mnImg('images/m1-code-cloud.png','輸入框下面的執行環境選單，選雲端','① 點原本的「本機」　② 改選「雲端」')}
+<div class="s0-ms"><svg class="hf" viewBox="0 0 680 330" role="img" aria-label="GitHub 授權 Claude 的畫面示意圖：按綠色的 Authorize 按鈕">
+<rect class="bg" width="680" height="330" rx="10"/><rect class="bar" width="680" height="44" rx="10"/><line class="ln" x1="0" y1="44" x2="680" y2="44"/>
+<circle cx="30" cy="22" r="11" fill="#111827"/><text class="d" x="50" y="27" font-size="13">github.com</text>
+<circle cx="300" cy="82" r="22" fill="#E8775F"/><text x="300" y="89" fill="#fff" font-size="20" text-anchor="middle" font-weight="700">✳</text>
+<text class="d" x="340" y="88" font-size="16" text-anchor="middle">⋯</text><circle cx="380" cy="82" r="22" fill="#e5e7eb"/>
+<text class="t" x="340" y="134" font-size="20" font-weight="700" text-anchor="middle">Authorize Claude</text>
+<rect x="160" y="150" width="360" height="96" rx="8" fill="none" stroke="#e5e7eb"/>
+<text class="t" x="186" y="176" font-size="13">Claude by anthropics wants to access your account</text>
+<text class="d" x="186" y="204" font-size="12">✓ Verify your GitHub identity</text>
+<text class="d" x="186" y="228" font-size="12">✓ Know which resources you can access</text>
+<rect class="btn" x="230" y="262" width="220" height="40" rx="6" style="fill:#1f883d"/><text class="btnt" x="340" y="288" font-size="14" text-anchor="middle">Authorize anthropics</text>
+<rect class="ring" x="224" y="256" width="232" height="52" rx="8"/><circle class="dot" cx="456" cy="256" r="12"/><text class="dott" x="456" y="261" font-size="13" text-anchor="middle">1</text>
+</svg><p class="subtle-note">示意圖：① 按綠色的 Authorize，實際畫面以 GitHub 為準</p></div>
 ${mnImg('images/m1-github-app-select.png','Repository access：選 Only select repositories，按 Select repositories，點 ai-daily-news','① Only select repositories　② Select repositories　③ 點 ai-daily-news')}
 ${mnImg('images/m1-github-app-save.png','下面出現 ai-daily-news 後按綠色按鈕','④ 確認出現 ai-daily-news　⑤ 按綠色按鈕（第一次是 Install）')}
 <p class="subtle-note">之後想再開放或拿掉儲存庫<br>到 github.com/settings/installations → Claude →「Configure」就能改</p>
@@ -134,18 +146,42 @@ ${mnImg('images/m1-github-app-save.png','下面出現 ai-daily-news 後按綠色
 <div class="s0-ms"><p>登入後點右上角頭像 →「Settings」<br>左邊點「Access Tokens」→「+ Create new token」</p>${MN_HF_SVGS[0]}<p class="subtle-note">示意圖，實際畫面以 Hugging Face 網站為準</p></div>
 <div class="s0-ms"><p>上面選「<b>Read</b>」（只能讀取，比較安全）<br>名稱隨便取，例如「claude」→「Create token」</p>${MN_HF_SVGS[1]}</div>
 <p>跳出來的 <b>hf_</b> 開頭那串就是金鑰<br>按「Copy」複製起來，先貼到記事本<br><b>這個視窗關掉就看不到了</b></p>
-${mnShot('Hugging Face 跳出金鑰、Copy 按鈕的畫面')}
+${mnImg('images/m1-hf-token.png','Hugging Face 跳出的金鑰視窗，按 Copy 複製','① 按「Copy」複製金鑰（圖中的金鑰已打馬賽克）')}
 <div class="safety"><b>金鑰像密碼一樣</b><br>不要傳給別人、不要貼到群組，也不要貼在 Claude 的對話裡<br>下一步 Claude 會跳出專用的輸入框讓你填<br>不小心外流的話，回到 Access Tokens 把它刪掉，再建一把新的</div>
 </section>
 
 <section class="lesson-box s0-step"><h4>5　開一個雲端對話，設定 AI 生圖 ${mnAi}</h4>
-<p>Code →「＋ 新增」→ 環境選「雲端」<br>儲存庫選「${MN_REPO}」<br>把指令 1 貼到輸入框，按 Enter</p>
-${mnShot('新增雲端對話時選儲存庫 ai-daily-news 的畫面')}
+<p>Code →「＋ 新增」→ 執行環境選「雲端」<br>點「從頭開始」→「存放庫」→「${MN_REPO}」<br>把指令 1 貼到輸入框，按 Enter</p>
+${mnImg('images/m1-code-repo.png','從頭開始選單裡選存放庫，再選 ai-daily-news','① 點「從頭開始」　② 存放庫　③ 選 ai-daily-news')}
 ${pc(0)}
 <p><b>過程中會跳出兩個視窗</b></p>
 <ol><li><b>開放網路（白名單）</b><br>雲端的 Claude 只能連到允許的網站<br>它會請你允許 Hugging Face 的網址<br>確認網址是 hf.space 或 huggingface.co，按「允許」</li><li><b>輸入金鑰</b><br>跳出輸入框時，貼上第 4 步複製的 hf_ 金鑰，按儲存</li></ol>
-${mnShot('Claude 請你允許開放網路的確認視窗')}
-${mnShot('Claude 跳出的金鑰輸入框')}
+<div class="s0-ms"><p>開放網路的視窗：① 確認網址是 hf.space、huggingface.co　② 按允許</p><svg class="hf" viewBox="0 0 680 300" role="img" aria-label="Claude 請你允許開放網路的確認視窗示意圖">
+<rect class="bg" width="680" height="300" rx="10"/>
+<rect x="110" y="20" width="460" height="260" rx="14" class="bar" stroke="#e5e7eb"/>
+<text class="t" x="136" y="60" font-size="18" font-weight="700">允許 Claude 連到這些網站？</text>
+<text class="d" x="136" y="88" font-size="13">雲端的 Claude 只能連到白名單上的網站</text>
+<rect x="136" y="104" width="408" height="76" rx="8" class="sel"/>
+<text class="t" x="152" y="134" font-size="13">black-forest-labs-flux-1-schnell.hf.space</text>
+<text class="t" x="152" y="162" font-size="13">huggingface.co</text>
+<rect class="ring" x="130" y="98" width="420" height="88" rx="8"/><circle class="dot" cx="550" cy="98" r="12"/><text class="dott" x="550" y="103" font-size="13" text-anchor="middle">1</text>
+<rect x="326" y="214" width="100" height="40" rx="8" fill="#fff" stroke="#d1d5db"/><text class="t" x="376" y="240" font-size="14" text-anchor="middle">拒絕</text>
+<rect class="btn" x="440" y="214" width="104" height="40" rx="8"/><text class="btnt" x="492" y="240" font-size="14" text-anchor="middle">允許</text>
+<rect class="ring" x="434" y="208" width="116" height="52" rx="8"/><circle class="dot" cx="550" cy="208" r="12"/><text class="dott" x="550" y="213" font-size="13" text-anchor="middle">2</text>
+</svg></div>
+<div class="s0-ms"><p>金鑰的輸入框：① 貼上 hf_ 金鑰　② 儲存</p><svg class="hf" viewBox="0 0 680 330" role="img" aria-label="Claude 跳出的金鑰輸入框示意圖">
+<rect class="bg" width="680" height="330" rx="10"/>
+<rect x="110" y="16" width="460" height="298" rx="14" class="bar" stroke="#e5e7eb"/>
+<text class="t" x="136" y="56" font-size="18" font-weight="700">新增金鑰</text>
+<text class="d" x="136" y="84" font-size="13">網站</text>
+<rect x="136" y="92" width="408" height="34" rx="6" fill="#fff" stroke="#d1d5db"/><text class="t" x="148" y="114" font-size="13">black-forest-labs-flux-1-schnell.hf.space</text>
+<text class="d" x="136" y="148" font-size="13">金鑰</text>
+<rect x="136" y="156" width="408" height="34" rx="6" fill="#fff" stroke="#d1d5db"/><text class="d" x="148" y="178" font-size="13">在這裡貼上 hf_ 開頭的金鑰</text>
+<rect class="ring" x="130" y="150" width="420" height="46" rx="8"/><circle class="dot" cx="550" cy="150" r="12"/><text class="dott" x="550" y="155" font-size="13" text-anchor="middle">1</text>
+<text class="d" x="136" y="222" font-size="12">金鑰只存在雲端環境的設定裡，Claude 看不到內容</text>
+<rect class="btn" x="440" y="252" width="104" height="40" rx="8"/><text class="btnt" x="492" y="278" font-size="14" text-anchor="middle">儲存</text>
+<rect class="ring" x="434" y="246" width="116" height="52" rx="8"/><circle class="dot" cx="550" cy="246" r="12"/><text class="dott" x="550" y="251" font-size="13" text-anchor="middle">2</text>
+</svg><p class="subtle-note">兩張都是示意圖，實際的文字和按鈕以 Claude 畫面為準</p></div>
 <p class="subtle-note">看到台北 101 的測試圖出現在對話裡<br>就代表生圖設定成功了</p>
 </section>
 
@@ -156,17 +192,45 @@ ${pc(1)}
 </section>
 
 <section class="lesson-box s0-step"><h4>7　設定每日排程＋手機推播 ${mnAi}</h4>
-<p>先把手機的通知打開：<br>手機 Claude App 左上角選單 → 左下角頭像 → 設定 → 通知，全部打開</p>
+<p>先把手機的通知打開：<br>手機 Claude App 左上角選單 → 左下角頭像 →「設定」→「通知」<br>把開關<b>全部打開</b>（最重要的是「排程任務」）</p>
+<div class="mk"><svg viewBox="0 0 680 330" role="img" aria-label="手機 Claude App 設定裡的通知，全部打開">
+              <rect class="mk-bg" x="0" y="0" width="680" height="330" rx="10"/>
+              <rect x="30" y="14" width="290" height="302" rx="26" fill="#111"/>
+              <text class="mk-t" x="155" y="50" font-size="14" font-weight="700">設定</text>
+              <text class="mk-d" x="48" y="78" font-size="10">帳戶</text>
+              <rect class="mk-panel" x="44" y="86" width="262" height="140" rx="14"/>
+              <g class="mk-t" font-size="12"><text x="62" y="110">個人資料</text><text x="62" y="138">帳單</text><text x="62" y="166">使用量</text><text x="62" y="194" font-weight="700">通知</text><text x="62" y="218">時間與專注</text></g>
+              <g class="mk-d" font-size="12"><text x="290" y="110">›</text><text x="290" y="138">›</text><text x="290" y="166">›</text><text x="290" y="194">›</text></g>
+              <rect class="mk-ring" x="50" y="176" width="252" height="26" rx="7"/>
+              <circle class="mk-dot" cx="302" cy="176" r="11"/><text class="mk-dott" x="298" y="181" font-size="12">1</text>
+              <text class="mk-d" x="48" y="252" font-size="10">應用程式</text>
+              <rect class="mk-panel" x="44" y="260" width="262" height="44" rx="14"/>
+              <g class="mk-t" font-size="12"><text x="62" y="287">功能・Claude Code・連接器⋯</text></g>
+
+              <rect x="360" y="14" width="290" height="302" rx="26" fill="#111"/>
+              <text class="mk-t" x="490" y="50" font-size="14" font-weight="700">通知</text>
+              <rect class="mk-panel" x="374" y="68" width="262" height="112" rx="14"/>
+              <g class="mk-t" font-size="12"><text x="390" y="94">回覆</text><text x="390" y="130">排程任務</text><text x="390" y="166">研究已完成</text></g>
+              <rect class="mk-panel" x="374" y="190" width="262" height="76" rx="14"/>
+              <g class="mk-t" font-size="12"><text x="390" y="216">Code 與專案更新</text><text x="390" y="252">Code 權限請求</text></g>
+              <rect class="mk-panel" x="374" y="274" width="262" height="34" rx="14"/>
+              <text class="mk-t" x="390" y="296" font-size="12">產品更新</text>
+              <g fill="#5B8DEF"><rect x="582" y="82" width="38" height="20" rx="10"/><rect x="582" y="118" width="38" height="20" rx="10"/><rect x="582" y="154" width="38" height="20" rx="10"/><rect x="582" y="204" width="38" height="20" rx="10"/><rect x="582" y="240" width="38" height="20" rx="10"/><rect x="582" y="281" width="38" height="20" rx="10"/></g>
+              <g fill="#fff"><circle cx="610" cy="92" r="8"/><circle cx="610" cy="128" r="8"/><circle cx="610" cy="164" r="8"/><circle cx="610" cy="214" r="8"/><circle cx="610" cy="250" r="8"/><circle cx="610" cy="291" r="8"/></g>
+              <rect class="mk-ring" x="574" y="74" width="54" height="236" rx="10"/>
+              <circle class="mk-dot" cx="628" cy="72" r="11"/><text class="mk-dott" x="624" y="77" font-size="12">2</text>
+            </svg></div>
 <p>再到同一個對話貼上指令 3<br>它會設一個 1 分鐘後的測試推播<br>先離開 Claude 畫面、把手機鎖屏，等 1～2 分鐘</p>
 ${pc(2)}
-<p class="subtle-note">收到「今日晨報：測試成功」就完成了<br>排程可以在主畫面左邊的「排程任務」看到</p>
-${mnShot('排程任務清單裡出現每日晨報排程的畫面')}
+<p class="subtle-note">收到「今日晨報：測試成功」就完成了</p>
+<p>建好的排程在「您的資料庫」→「已排程」看得到<br>想改時間、暫停，都在這裡</p>
+${mnImg('images/m1-scheduled.png','您的資料庫的已排程分頁','① 「已排程」分頁（圖是講師自己的排程，你的會出現「今日晨報」）')}
 </section>
 
 <section class="lesson-box s0-step"><h4>之後每天怎麼用（手機就好）</h4>
 <ol><li>早上收到推播「今日晨報：3 則新聞整理好了」</li><li>點推播打開對話，點開來源核對</li><li>回覆要用的編號，例如「2」</li><li>等它生圖、做好限動圖，圖片會出現在對話裡</li><li>把圖片存到手機相簿，發 IG 限動，加上投票貼紙</li></ol>
-${mnShot('手機收到推播的畫面')}
-${mnShot('手機對話裡出現限動圖、存到相簿的畫面')}
+<div class="mn-phone" aria-label="手機推播範例"><div class="mn-notif"><div class="h"><span>Claude</span><span>週一 07:30</span></div><b>今日晨報：3 則新聞整理好了<br>回覆編號就幫你做限動圖</b><br>1. 美國公布最新就業數據<br>2. 央行理監事會議重點整理<br>3. 新台幣匯率本週走勢</div></div>
+<p class="subtle-note">推播範例，新聞標題每天不同</p>
 </section>
 
 <section class="lesson-box s0-step"><h4>遇到問題</h4>
