@@ -52,3 +52,4 @@
 .dialog p a[href],.dialog li a[href],.dialog figcaption a[href],.dialog .subtle-note a[href]{color:#7FE3F5;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;font-weight:600}
 .dialog p a[href]:hover,.dialog li a[href]:hover{color:var(--gold)}
 .dialog p a[href][target=_blank]::after,.dialog li a[href][target=_blank]::after{content:" ↗";font-size:.85em;text-decoration:none;display:inline-block;margin-left:2px}
+.fill-wide input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #f4cf8366;background:#0a1424;color:var(--text);font-size:16px}.fill-wide input:focus{outline:2px solid var(--gold);outline-offset:1px}
