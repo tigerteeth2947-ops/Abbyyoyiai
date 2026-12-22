@@ -34,7 +34,7 @@ const missions = [
   {id:'morning',noDemo:true,picker:'morning',name:'晨光星',title:'每日限動圖',subtitle:'雲端排程＋AI 生圖',time:'60 分鐘',promise:'每天早上 AI 在雲端整理 3 則財經新聞推播到手機，回覆編號就用 AI 生圖做好限動圖，不用開電腦。',intro:'每天早上 AI 在雲端整理 3 則財經新聞推播到手機，回覆編號就用 AI 生圖做好限動圖，不用開電腦。',output:'設定好 AI 生圖的雲端環境、第 1 張 AI 限動圖、每天推播到手機的晨報排程',
   prep:['電腦的 Claude 桌面版（設定要用電腦做一次，之後每天用手機就好）','GitHub 帳號、Hugging Face 帳號（可以上課前先註冊，註冊完記得點確認信）','手機 Claude App 用同一個帳號登入，允許通知','想好限動圖上要放的 IG 帳號或品牌名稱'],
   demo:['講師示範：用指令 1 取得今天 3 則財經重點。','點開來源核對數字後，挑 1 則重點，貼上指令 1A 請 AI 直接產生 9:16 限動圖。','示範下載限動圖、加入投票貼紙，以及如何設定排程。'],
-  tasks:['選好上方的選項','註冊 GitHub，建一個 Private 的儲存庫「ai-daily-news」（勾 Add README）','讓 Claude 連上 GitHub，只開放 ai-daily-news','註冊 Hugging Face，拿一把 Read 金鑰','開雲端對話選 ai-daily-news，貼指令 1：允許開放網路、填入金鑰，看到測試圖','貼指令 2：選一則新聞，做出第 1 張 AI 限動圖','打開手機通知，貼指令 3：設定每日排程，收到「今日晨報：測試成功」'],
+  tasks:['選好上方的選項','註冊 GitHub，建一個 Private 的儲存庫「ai-daily-news」（Add README 打開）','讓 Claude 連上 GitHub，只開放 ai-daily-news','註冊 Hugging Face，拿一把 Read 金鑰','開雲端對話選 ai-daily-news，貼指令 1：允許開放網路、填入金鑰，看到測試圖','貼指令 2：選一則新聞，做出第 1 張 AI 限動圖','打開手機通知，貼指令 3：設定每日排程，收到「今日晨報：測試成功」'],
   prompts:[],
   guideTitle:'在哪裡設定排程',guide:[],
   samples:[],checks:['GitHub 儲存庫 ai-daily-news 建好，Claude 雲端對話選得到它','台北 101 測試圖出現在對話裡（生圖設定成功）','我做出第 1 張 AI 限動圖，核對過數字和來源','每日排程設定好，手機收到「今日晨報：測試成功」'],tip:'不要推薦個股，也不要保證報酬；新聞裡的數字發布前一定要點開來源核對。'},

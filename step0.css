@@ -46,3 +46,4 @@
 .mn-flow span{background:#0f1c2e;border:1px solid #ffffff20;padding:8px 12px;border-radius:8px;font-weight:700;font-size:15px}
 .mn-flow b{color:var(--gold)}
 .mn-sample{display:block;width:100%;max-width:640px;border-radius:12px;margin-top:8px}
+.mn-fig{margin:10px 0}.mn-fig img{display:block;width:100%;max-width:620px;height:auto;border-radius:10px;border:1px solid #ffffff20}.mn-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.7}

@@ -90,6 +90,7 @@ function morningPickerHtml(){
 </section>`;
 }
 const mnShot=t=>`<p class="mn-shot">截圖待補：${t}</p>`;
+const mnImg=(src,alt,cap)=>`<figure class="mn-fig"><img src="${src}" alt="${alt}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
 const mnSelf='<span class="s0-tag self">自己按</span>',mnAi='<span class="s0-tag ai">交給 AI</span>';
 const mnTrb=(q,a)=>`<details class="s0-trb"><summary>${q}</summary><div>${a}</div></details>`;
 
@@ -106,14 +107,15 @@ ${morningPickerHtml()}
 
 <section class="lesson-box s0-step"><h4>1　註冊 GitHub ${mnSelf}</h4>
 <p>雲端的 Claude 要有一個「工作資料夾」才能每天自己跑<br>這個資料夾放在 GitHub（一個免費的雲端資料夾服務）</p>
-<ol><li>打開 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a></li><li>輸入 Email、密碼、使用者名稱（英文）</li><li>到信箱輸入驗證碼，完成註冊</li></ol>
-${mnShot('GitHub 註冊頁')}
+<ol><li>打開 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a></li><li>填電子郵件、密碼、使用者名稱（英文和數字）<br>國家選台灣</li><li>按「建立帳戶」</li><li>到信箱輸入驗證碼，完成註冊</li></ol>
+<p class="subtle-note">也可以按最上面的「繼續使用 Google」，用 Google 帳號直接註冊</p>
+${mnImg('images/m1-github-signup.png','GitHub 註冊頁：電子郵件、密碼、使用者名稱、建立帳戶','① 電子郵件　② 密碼（至少 8 個字，要有數字和小寫英文）　③ 使用者名稱　④ 建立帳戶')}
 </section>
 
 <section class="lesson-box s0-step"><h4>2　建一個 GitHub 儲存庫 ${mnSelf}</h4>
 <p>「儲存庫」就是 GitHub 上的一個資料夾<br>限動圖和生圖小工具都會放在這裡</p>
-<ol><li>打開 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a></li><li>Repository name 打「${MN_REPO}」</li><li>選「<b>Private</b>」（只有你自己看得到）</li><li>勾「<b>Add README</b>」（一定要勾，空的儲存庫 Claude 打不開）</li><li>按最下面綠色的「Create repository」</li></ol>
-${mnShot('github.com/new 建立儲存庫的畫面，標出名稱、Private、Add README、Create repository')}
+<ol><li>打開 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a></li><li>Repository name 打「${MN_REPO}」</li><li>Choose visibility 選「<b>Private</b>」（只有你自己看得到）</li><li>Add README 打開成「<b>On</b>」（一定要打開，空的儲存庫 Claude 打不開）</li><li>按右下角綠色的「Create repository」</li></ol>
+${mnImg('images/m1-github-new-repo.png','GitHub 建立儲存庫頁：名稱 ai-daily-news、Private、Add README 打開、Create repository','① 名稱打 ai-daily-news　② 選 Private　③ Add README 打開　④ Create repository')}
 </section>
 
 <section class="lesson-box s0-step"><h4>3　讓 Claude 連上 GitHub ${mnSelf}</h4>
