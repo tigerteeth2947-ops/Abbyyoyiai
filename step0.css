@@ -34,3 +34,15 @@
 .s0-trb>div{margin-top:6px;padding:10px 14px;border-left:3px solid var(--accent);background:#91d9f10d;border-radius:0 8px 8px 0}
 .s0-trb p,.s0-trb li{font-size:15px;line-height:1.85}
 @media(max-width:700px){.s0-row{grid-template-columns:1fr;gap:4px}.s0-fields{grid-template-columns:1fr}}
+
+/* 星球 1 雲端版：Hugging Face 示意圖、截圖待補、流程、範例圖 */
+.hf{display:block;width:100%;max-width:680px;height:auto;border-radius:10px;margin-top:10px}
+.hf .bg{fill:#fff}.hf .bar{fill:#f9fafb}.hf .ln{stroke:#e5e7eb;stroke-width:1}
+.hf .t{fill:#111827;font-family:"Noto Sans TC",system-ui,sans-serif}.hf .d{fill:#6b7280;font-family:system-ui,sans-serif}
+.hf .btn{fill:#111827}.hf .btnt{fill:#fff;font-family:system-ui,sans-serif;font-weight:700}
+.hf .sel{fill:#f3f4f6}.hf .ring{fill:none;stroke:#E8775F;stroke-width:3}.hf .dot{fill:#E8775F}.hf .dott{fill:#fff;font-weight:700;font-family:system-ui}
+.mn-shot{border:2px dashed #f3a38f80;border-radius:10px;padding:14px 16px;margin:10px 0;color:#f3a38f;font-size:14px;background:#f3a38f0d}
+.mn-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.mn-flow span{background:#0f1c2e;border:1px solid #ffffff20;padding:8px 12px;border-radius:8px;font-weight:700;font-size:15px}
+.mn-flow b{color:var(--gold)}
+.mn-sample{display:block;width:100%;max-width:640px;border-radius:12px;margin-top:8px}
