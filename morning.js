@@ -252,3 +252,25 @@ function morningBind(m){
   const tm=document.getElementById('mn-time');if(tm){tm.value=mn.time||'07:30';tm.oninput=()=>{if(tm.value){mn.time=tm.value;refresh()}}}
   const b=document.getElementById('mn-brand');if(b){b.value=mn.brand||'';b.oninput=()=>{mn.brand=b.value;refresh()}}
 }
+
+/* 星球 3「AI 客戶記錄」的提醒排程選項（預設每週一、五 08:30，YoYi 2026-12-22 定）：
+   content.js 的提示詞裡寫「【排程時間】」，這裡換成學員選的日子和時間。 */
+const SC_KEY='kehe-ai-orbit-crmsched';
+let sc={days:['一','五'],time:'08:30'};
+try{Object.assign(sc,JSON.parse(localStorage.getItem(SC_KEY)||'{}')||{})}catch{}
+function mnWhen(days,time){
+  const ds=MN_DAYS.filter(d=>(days||[]).includes(d));let when;
+  if(!ds.length||ds.length===7)when='每天';else if(ds.join('')==='一二三四五')when='每週一到五';else if(ds.join('')==='六日')when='每週六、日';else when='每週'+ds.join('、');
+  const [hh,mm]=(time||'08:30').split(':').map(Number);const ap=hh<12?'早上':hh<18?'下午':'晚上';const h12=hh%12===0?12:hh%12;
+  return when+'台灣時間'+ap+' '+h12+':'+String(mm||0).padStart(2,'0');
+}
+function schedApply(m){if(!m.basePrompts)m.basePrompts=m.prompts.map(p=>({...p}));const w=mnWhen(sc.days,sc.time);m.prompts=m.basePrompts.map(p=>({...p,text:p.text.split('【排程時間】').join(w)}))}
+function schedPickerHtml(){return `<section class="s0-setup"><h4>提醒要哪幾天、幾點推播到手機？</h4>
+  <div class="s0-row"><b>哪幾天</b>${mnChips('scdays',MN_DAYS,d=>(sc.days||[]).includes(d),'checkbox')}</div>
+  <div class="s0-fields"><label><span>幾點</span><input type="time" id="sc-time" step="300"></label></div>
+  <p class="subtle-note">預設每週一、五早上 8:30，選好後提示詞 3 會自動換成你的時間</p></section>`}
+function schedBind(m){
+  const refresh=()=>{try{localStorage.setItem(SC_KEY,JSON.stringify(sc))}catch{};schedApply(m);document.querySelectorAll('#lessonContent .promptcard pre').forEach((pre,i)=>{if(m.prompts[i])pre.innerHTML=highlight(m.prompts[i].text)})};
+  document.querySelectorAll('input[name="mn-scdays"]').forEach(c=>c.onchange=()=>{sc.days=[...document.querySelectorAll('input[name="mn-scdays"]:checked')].map(x=>x.value);refresh()});
+  const t=document.getElementById('sc-time');if(t){t.value=sc.time||'08:30';t.oninput=()=>{if(t.value){sc.time=t.value;refresh()}}}
+}
