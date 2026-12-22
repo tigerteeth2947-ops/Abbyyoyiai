@@ -4,7 +4,8 @@ const MN_KEY='kehe-ai-orbit-morning';
 const MN_TOPICS=['台股','美股','全球財經','聯準會與利率','匯率','原物料與黃金','基金','台灣升息降息','勞保與勞退','房地產'];
 const MN_COLORS=['米白','黑色','金色','藍色'];
 const MN_STYLES=['簡約','高質感','華麗','樸素'];
-let mn={topics:MN_TOPICS.slice(),brand:'',colors:['米白','金色'],style:'簡約',vote:'yes'};
+const MN_DAYS=['一','二','三','四','五','六','日'];
+let mn={topics:MN_TOPICS.slice(),brand:'',colors:['米白','金色'],style:'簡約',vote:'yes',days:['一','二','三','四','五'],time:'07:30'};
 try{Object.assign(mn,JSON.parse(localStorage.getItem(MN_KEY)||'{}')||{})}catch{}
 function mnSave(){try{localStorage.setItem(MN_KEY,JSON.stringify(mn))}catch{}}
 
@@ -31,7 +32,16 @@ function mnPrompts(){
 '我選好之後，把那一則做成一張 IG 限時動態圖片，讓我可以直接下載：\n'+spec+'\n'+
 '做好後把圖片給我下載，再列出圖上的數字和來源，讓我核對。\n\n'+
 '查不到的資訊不要自己推測。不要推薦個股，也不要預測漲跌。';
-  const p2='幫我建立一個排程任務：每週一到五早上 7:30。\n'+
+  const ds=MN_DAYS.filter(d=>(mn.days||[]).includes(d));
+  let when;
+  if(!ds.length||ds.length===7)when='每天';
+  else if(ds.join('')==='一二三四五')when='每週一到五';
+  else if(ds.join('')==='六日')when='每週六、日';
+  else when='每週'+ds.join('、');
+  const [hh,mm]=(mn.time||'07:30').split(':').map(Number);
+  const ap=hh<12?'早上':hh<18?'下午':'晚上';const h12=hh%12===0?12:hh%12;
+  const clock=ap+' '+h12+':'+String(mm||0).padStart(2,'0');
+  const p2='幫我建立一個排程任務：'+when+clock+'。\n'+
 '任務內容：\n'+news+'\n'+
 '每天的開場角度要不同，不要重複前一天的寫法。查不到的資訊不要自己推測。不要推薦個股，也不要預測漲跌。\n'+
 '整理好之後通知我。我回覆要用第幾則時，照下面的規格做成 IG 限時動態圖片給我下載：\n'+spec;
@@ -47,14 +57,17 @@ function morningPickerHtml(){
   <div class="s0-row"><b>配色（可複選）</b>${mnChips('colors',MN_COLORS,c=>mn.colors.includes(c),'checkbox')}</div>
   <div class="s0-row"><b>風格</b>${mnChips('style',MN_STYLES,s=>s===mn.style,'radio')}</div>
   <div class="s0-row"><b>IG 投票貼紙</b><div class="s0-seg"><label><input type="radio" name="mn-vote" value="yes" ${mn.vote==='yes'?'checked':''}><span>圖上留空間放投票</span></label><label><input type="radio" name="mn-vote" value="no" ${mn.vote!=='yes'?'checked':''}><span>不用</span></label></div></div>
-  <p class="subtle-note">你填的內容只存在你自己的瀏覽器，不會傳出去</p>
+  <div class="s0-row"><b>每日排程：哪幾天</b>${mnChips('days',MN_DAYS,d=>(mn.days||[]).includes(d),'checkbox')}</div>
+  <div class="s0-fields"><label><span>每日排程：幾點</span><input type="time" id="mn-time" step="300"></label></div>
+  <p class="subtle-note">排程的天數和時間只會改指令 2<br>你填的內容只存在你自己的瀏覽器，不會傳出去</p>
 </section>`;
 }
 function morningBind(m){
   const refresh=()=>{mnSave();m.prompts=mnPrompts();document.querySelectorAll('#lessonContent .promptcard pre').forEach((pre,i)=>{if(m.prompts[i])pre.innerHTML=highlight(m.prompts[i].text)})};
   const multi=(name,key)=>document.querySelectorAll(`input[name="mn-${name}"]`).forEach(c=>c.onchange=()=>{mn[key]=[...document.querySelectorAll(`input[name="mn-${name}"]:checked`)].map(x=>x.value);refresh()});
-  multi('topics','topics');multi('colors','colors');
+  multi('topics','topics');multi('colors','colors');multi('days','days');
   document.querySelectorAll('input[name="mn-style"]').forEach(r=>r.onchange=()=>{mn.style=r.value;refresh()});
   document.querySelectorAll('input[name="mn-vote"]').forEach(r=>r.onchange=()=>{mn.vote=r.value;refresh()});
+  const tm=document.getElementById('mn-time');if(tm){tm.value=mn.time||'07:30';tm.oninput=()=>{if(tm.value){mn.time=tm.value;refresh()}}}
   const b=document.getElementById('mn-brand');if(b){b.value=mn.brand||'';b.oninput=()=>{mn.brand=b.value;refresh()}}
 }
