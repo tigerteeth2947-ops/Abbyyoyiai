@@ -110,7 +110,7 @@ ${s0prompt('s0p2','指令 2｜建立暫存區')}
 <li><b>下載壓縮檔</b><br>打開 Meta 寄給你的「資料已可下載」通知<br>把 zip 壓縮檔下載到電腦</li>
 <li><b>解壓縮</b><br>Mac：在壓縮檔上按兩下<br>Windows：在壓縮檔上按右鍵 →「全部解壓縮」<br>檔案大的話會跑好幾分鐘，先不用等</li>
 <li><b>IG 追蹤名單</b><br>打開解壓縮出來的資料夾<br>connections → followers_and_following<br>把這幾個檔案拖到「暫存區 → FB IG名單盤點 → IG」：<br>・followers_1.json（追蹤你的人，人多的話還有 _2、_3，全部都要）<br>・following.json（你追蹤的人）<br>・close_friends.json（摯友名單）</li>
-<li><b>IG 私訊</b><br>your_instagram_activity → messages<br>把整個「inbox」資料夾拖到同一個「IG」資料夾</li>
+<li><b>IG 私訊、按讚、留言</b><br>your_instagram_activity 裡面：<br>・messages 裡的整個「inbox」資料夾（私訊）<br>・likes 和 comments 兩個資料夾（按讚、留言）<br>都拖到同一個「IG」資料夾<br>私訊只有對方的顯示名稱，AI 要用按讚、留言對出帳號</li>
 <li><b>FB</b><br>FB 可能一次給你好幾個壓縮檔<br>每一個都要解壓縮打開來看<br>有的話就拖到「暫存區 → FB IG名單盤點 → FB」：<br>・connections → friends 裡的 your_friends.json（好友名單）<br>・your_facebook_activity → messages 裡的「inbox」和「e2ee_cutover」兩個資料夾（私訊）<br>其他的照片、貼圖、限時動態都不用</li>
 </ol>
 <div class="safety"><b>不要把整個壓縮檔放上雲端</b><br>壓縮檔可能有好幾百 MB 到好幾 GB<br>雲端空間會被吃掉<br>只放上面這幾個檔案和資料夾<br>放好之後，電腦裡的壓縮檔就可以刪掉</div>
