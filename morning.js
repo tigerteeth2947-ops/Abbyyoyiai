@@ -111,9 +111,8 @@ ${morningPickerHtml()}
 
 <section class="lesson-box s0-step"><h4>1　註冊 GitHub ${mnSelf}</h4>
 <p>雲端的 Claude 要有一個「工作資料夾」才能每天自己跑<br>這個資料夾放在 GitHub（一個免費的雲端資料夾服務）</p>
-<ol><li>打開 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a></li><li>填電子郵件、密碼、使用者名稱（英文和數字）<br>國家選台灣</li><li>按「建立帳戶」</li><li>到信箱輸入驗證碼，完成註冊</li></ol>
+<ol><li>打開 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a></li><li>填電子郵件、密碼、使用者名稱（英文和數字）<br>國家選台灣，按「建立帳戶」${mnImg('images/m1-github-signup.png','GitHub 註冊頁：電子郵件、密碼、使用者名稱、建立帳戶','① 電子郵件　② 密碼（至少 8 個字，要有數字和小寫英文）　③ 使用者名稱　④ 建立帳戶')}</li><li>到信箱輸入驗證碼，完成註冊</li></ol>
 <p class="subtle-note">也可以按最上面的「繼續使用 Google」，用 Google 帳號直接註冊</p>
-${mnImg('images/m1-github-signup.png','GitHub 註冊頁：電子郵件、密碼、使用者名稱、建立帳戶','① 電子郵件　② 密碼（至少 8 個字，要有數字和小寫英文）　③ 使用者名稱　④ 建立帳戶')}
 </section>
 
 <section class="lesson-box s0-step"><h4>2　建一個 GitHub 儲存庫 ${mnSelf}</h4>
@@ -123,9 +122,7 @@ ${mnImg('images/m1-github-new-repo.png?v=2','GitHub 建立儲存庫頁：名稱 
 </section>
 
 <section class="lesson-box s0-step"><h4>3　讓 Claude 連上 GitHub ${mnSelf}</h4>
-<ol><li>Claude 桌面版點左上角「&lt;/&gt;」切到 Code →「＋ 新增」</li><li>輸入框下面原本寫「本機」的按鈕，改選「<b>雲端</b>」</li><li>點旁邊的「從頭開始」→「存放庫」<br>第一次會請你連接 GitHub（或點最下面的「管理 GitHub 存取權」）</li><li>跳到 GitHub 時按綠色的「Authorize」授權</li><li>接著安裝 Claude 的 GitHub App<br>「Repository access」選「Only select repositories」<br>按「Select repositories」→ 點「${MN_REPO}」<br>確認下面出現「${MN_REPO}」，按綠色按鈕（第一次是「Install」，之後修改是「Save」）</li></ol>
-${mnImg('images/m1-code-cloud.png','輸入框下面的執行環境選單，選雲端','① 點原本的「本機」　② 改選「雲端」')}
-<div class="s0-ms"><svg class="hf" viewBox="0 0 680 330" role="img" aria-label="GitHub 授權 Claude 的畫面示意圖：按綠色的 Authorize 按鈕">
+<ol><li>Claude 桌面版點左上角「&lt;/&gt;」切到 Code →「＋ 新增」</li><li>輸入框下面原本寫「本機」的按鈕，改選「<b>雲端</b>」${mnImg('images/m1-code-cloud.png','輸入框下面的執行環境選單，選雲端','① 點原本的「本機」　② 改選「雲端」')}</li><li>點旁邊的「從頭開始」→「存放庫」<br>第一次會請你連接 GitHub（或點最下面的「管理 GitHub 存取權」）</li><li>跳到 GitHub 時按綠色的「Authorize」授權<div class="s0-ms"><svg class="hf" viewBox="0 0 680 330" role="img" aria-label="GitHub 授權 Claude 的畫面示意圖：按綠色的 Authorize 按鈕">
 <rect class="bg" width="680" height="330" rx="10"/><rect class="bar" width="680" height="44" rx="10"/><line class="ln" x1="0" y1="44" x2="680" y2="44"/>
 <circle cx="30" cy="22" r="11" fill="#111827"/><text class="d" x="50" y="27" font-size="13">github.com</text>
 <circle cx="300" cy="82" r="22" fill="#E8775F"/><text x="300" y="89" fill="#fff" font-size="20" text-anchor="middle" font-weight="700">✳</text>
@@ -137,9 +134,7 @@ ${mnImg('images/m1-code-cloud.png','輸入框下面的執行環境選單，選�
 <text class="d" x="186" y="228" font-size="12">✓ Know which resources you can access</text>
 <rect class="btn" x="230" y="262" width="220" height="40" rx="6" style="fill:#1f883d"/><text class="btnt" x="340" y="288" font-size="14" text-anchor="middle">Authorize anthropics</text>
 <rect class="ring" x="224" y="256" width="232" height="52" rx="8"/><circle class="dot" cx="456" cy="256" r="12"/><text class="dott" x="456" y="261" font-size="13" text-anchor="middle">1</text>
-</svg><p class="subtle-note">示意圖：① 按綠色的 Authorize，實際畫面以 GitHub 為準</p></div>
-${mnImg('images/m1-github-app-select.png','Repository access：選 Only select repositories，按 Select repositories，點 ai-daily-news','① Only select repositories　② Select repositories　③ 點 ai-daily-news')}
-${mnImg('images/m1-github-app-save.png','下面出現 ai-daily-news 後按綠色按鈕','④ 確認出現 ai-daily-news　⑤ 按綠色按鈕（第一次是 Install）')}
+</svg><p class="subtle-note">示意圖：① 按綠色的 Authorize，實際畫面以 GitHub 為準</p></div></li><li>接著安裝 Claude 的 GitHub App<br>「Repository access」選「Only select repositories」<br>按「Select repositories」→ 點「${MN_REPO}」${mnImg('images/m1-github-app-select.png','Repository access：選 Only select repositories，按 Select repositories，點 ai-daily-news','① Only select repositories　② Select repositories　③ 點 ai-daily-news')}</li><li>確認下面出現「${MN_REPO}」，按綠色按鈕（第一次是「Install」，之後修改是「Save」）${mnImg('images/m1-github-app-save.png','下面出現 ai-daily-news 後按綠色按鈕','④ 確認出現 ai-daily-news　⑤ 按綠色按鈕（第一次是 Install）')}</li></ol>
 <p class="subtle-note">之後想再開放或拿掉儲存庫<br>到 <a href="https://github.com/settings/installations" target="_blank" rel="noopener">github.com/settings/installations</a> → Claude →「Configure」就能改</p>
 <p class="subtle-note">只開放「${MN_REPO}」這一個儲存庫給 Claude<br>範圍比較小，比較安全</p>
 </section>
@@ -159,8 +154,7 @@ ${mnImg('images/m1-hf-token.png','Hugging Face 跳出的金鑰視窗，按 Copy 
 ${mnImg('images/m1-code-repo.png','從頭開始選單裡選存放庫，再選 ai-daily-news','① 點「從頭開始」　② 存放庫　③ 選 ai-daily-news')}
 ${pc(0)}
 <p><b>過程中會跳出兩個視窗</b></p>
-<ol><li><b>開放網路（白名單）</b><br>雲端的 Claude 只能連到允許的網站<br>它會請你允許 Hugging Face 的網址<br>確認網址是 hf.space 或 huggingface.co，按「允許」</li><li><b>輸入金鑰</b><br>跳出輸入框時，貼上第 4 步複製的 hf_ 金鑰，按儲存</li></ol>
-<div class="s0-ms"><p>開放網路的視窗：① 確認網址是 hf.space、huggingface.co　② 按允許</p><svg class="hf" viewBox="0 0 680 300" role="img" aria-label="Claude 請你允許開放網路的確認視窗示意圖">
+<ol><li><b>開放網路（白名單）</b><br>雲端的 Claude 只能連到允許的網站<br>它會請你允許 Hugging Face 的網址<br>確認網址是 hf.space 或 huggingface.co，按「允許」<div class="s0-ms"><p class="subtle-note">① 確認網址是 hf.space、huggingface.co　② 按允許</p><svg class="hf" viewBox="0 0 680 300" role="img" aria-label="Claude 請你允許開放網路的確認視窗示意圖">
 <rect class="bg" width="680" height="300" rx="10"/>
 <rect x="110" y="20" width="460" height="260" rx="14" class="bar" stroke="#e5e7eb"/>
 <text class="t" x="136" y="60" font-size="18" font-weight="700">允許 Claude 連到這些網站？</text>
@@ -172,8 +166,7 @@ ${pc(0)}
 <rect x="326" y="214" width="100" height="40" rx="8" fill="#fff" stroke="#d1d5db"/><text class="t" x="376" y="240" font-size="14" text-anchor="middle">拒絕</text>
 <rect class="btn" x="440" y="214" width="104" height="40" rx="8"/><text class="btnt" x="492" y="240" font-size="14" text-anchor="middle">允許</text>
 <rect class="ring" x="434" y="208" width="116" height="52" rx="8"/><circle class="dot" cx="550" cy="208" r="12"/><text class="dott" x="550" y="213" font-size="13" text-anchor="middle">2</text>
-</svg></div>
-<div class="s0-ms"><p>金鑰的輸入框：① 貼上 hf_ 金鑰　② 儲存</p><svg class="hf" viewBox="0 0 680 330" role="img" aria-label="Claude 跳出的金鑰輸入框示意圖">
+</svg></div></li><li><b>輸入金鑰</b><br>跳出輸入框時，貼上第 4 步複製的 hf_ 金鑰，按儲存<div class="s0-ms"><p class="subtle-note">① 貼上 hf_ 金鑰　② 儲存</p><svg class="hf" viewBox="0 0 680 330" role="img" aria-label="Claude 跳出的金鑰輸入框示意圖">
 <rect class="bg" width="680" height="330" rx="10"/>
 <rect x="110" y="16" width="460" height="298" rx="14" class="bar" stroke="#e5e7eb"/>
 <text class="t" x="136" y="56" font-size="18" font-weight="700">新增金鑰</text>
@@ -185,7 +178,7 @@ ${pc(0)}
 <text class="d" x="136" y="222" font-size="12">金鑰只存在雲端環境的設定裡，Claude 看不到內容</text>
 <rect class="btn" x="440" y="252" width="104" height="40" rx="8"/><text class="btnt" x="492" y="278" font-size="14" text-anchor="middle">儲存</text>
 <rect class="ring" x="434" y="246" width="116" height="52" rx="8"/><circle class="dot" cx="550" cy="246" r="12"/><text class="dott" x="550" y="251" font-size="13" text-anchor="middle">2</text>
-</svg><p class="subtle-note">兩張都是示意圖，實際的文字和按鈕以 Claude 畫面為準</p></div>
+</svg><p class="subtle-note">兩張都是示意圖，實際的文字和按鈕以 Claude 畫面為準</p></div></li></ol>
 <p class="subtle-note">看到台北 101 的測試圖出現在對話裡<br>就代表生圖設定成功了</p>
 </section>
 
