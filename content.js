@@ -38,7 +38,7 @@ const missions = [
   prompts:[],
   guideTitle:'在哪裡設定排程',guide:[],
   samples:[],checks:['GitHub 儲存庫 ai-daily-news 建好，Claude 雲端對話選得到它','台北 101 測試圖出現在對話裡（生圖設定成功）','我做出第 1 張 AI 限動圖，核對過數字和來源','每日排程設定好，手機收到「今日晨報：測試成功」'],tip:'不要推薦個股，也不要保證報酬；新聞裡的數字發布前一定要點開來源核對。'},
-  {id:'archive',choice:{title:'提示詞 3：二選一，選一個做就好',opts:[{idx:2,label:'我有帶自己的客戶資料',sub:'告訴 AI 舊資料放在哪個資料夾'},{idx:3,label:'我沒帶資料',sub:'用講師準備的模擬要保書（假的）',html:`<section class="lesson-box"><h4>先把 3 份模擬要保書放到桌面</h4><ol><li>按下面三個按鈕，把 PDF 都下載下來<ul class="dl-list"><li><a href="samples/mock-1.pdf" download="模擬要保書1_王小明.pdf" class="dl-btn">⬇ 模擬要保書1_王小明.pdf</a></li><li><a href="samples/mock-2.pdf" download="模擬要保書2_林大同.pdf" class="dl-btn">⬇ 模擬要保書2_林大同.pdf</a></li><li><a href="samples/mock-3.pdf" download="模擬要保書3_林大同_林小芳.pdf" class="dl-btn">⬇ 模擬要保書3_林大同_林小芳.pdf</a></li></ul></li><li>下載好的檔案在電腦的「下載」資料夾<br>把三個都拖到桌面</li><li>再複製下面的提示詞 3，貼到 Code</li></ol><p class="subtle-note">這 3 份是掃描檔樣式的假要保書<br>名字、身分證字號、電話都是編的</p></section>`}]},fills:[{id:'folder',before:2,token:'【用講的就好，例如：Google 雲端硬碟的「客戶資料」資料夾，或電腦桌面的保險資料夾】',label:'你的舊客戶資料放在哪裡？',hint:['用講的就好，不用打完整的路徑','例如：Google 雲端硬碟的「客戶資料」資料夾','或是：電腦桌面的「保險」資料夾裡的「已成交」']}],extraHtml:`<section class="lesson-box"><h4>方法 B 先把 Chrome 連上 Claude（只要做一次）</h4><ol><li>用 Chrome 打開 <a href="https://claude.com/chrome" target="_blank" rel="noopener">claude.com/chrome</a>，按「加到 Chrome」安裝 Claude in Chrome</li><li>用和電腦版同一個 Claude 帳號登入</li><li>點 Chrome 右上角的拼圖圖示，把 Claude 釘選起來</li><li>按右上角的 Claude 圖示 ①<br>右邊會打開 Claude 側邊欄 ③<br>上面多一個<b>橘色外框的「Claude」分頁</b> ②<figure class="mn-fig"><img src="images/m2-claude-chrome.png" alt="Chrome 右上角的 Claude 圖示、橘色外框的 Claude 分頁、右邊的 Claude 側邊欄" loading="lazy"><figcaption>① 右上角的 Claude 圖示　② 橘色外框的 Claude 分頁　③ Claude 側邊欄</figcaption></figure></li><li>在這個橘色外框的分頁登入業務員網站<br>進到「業績薪資 → 受理業績 → 壽險明細」→ 按「查詢」</li></ol><p class="subtle-note">只有橘色外框的分頁，Claude 才能操作<br>密碼一定要自己輸入，不要交給 AI</p></section>`,name:'檔案星',title:'舊資料歸檔',subtitle:'已成交客戶建檔',time:'50 分鐘',promise:'讓 AI 自己去翻舊資料夾、自己去業務員網站抓資料，把已成交客戶和保單整理成一份雲端「客戶總表」。',intro:'讓 AI 自己去翻舊資料夾、自己去業務員網站抓資料，把已成交客戶和保單整理成一份雲端「客戶總表」。',output:'Google 試算表「客戶總表」（已成交客戶 2～3 位，追蹤中分頁也先建好給星球 3 用）',
+  {id:'archive',choice:{title:'提示詞 3：二選一，選一個做就好',opts:[{idx:2,label:'我有帶自己的客戶資料',sub:'告訴 AI 舊資料放在哪個資料夾'},{idx:3,label:'我沒帶資料',sub:'用講師準備的模擬要保書（假的）',html:`<section class="lesson-box"><h4>先把 3 份模擬要保書放到桌面</h4><ol><li>按下面三個按鈕，把 PDF 都下載下來<ul class="dl-list"><li><a href="samples/mock-1.pdf" download="模擬要保書1_王小明.pdf" class="dl-btn">⬇ 模擬要保書1_王小明.pdf</a></li><li><a href="samples/mock-2.pdf" download="模擬要保書2_林大同.pdf" class="dl-btn">⬇ 模擬要保書2_林大同.pdf</a></li><li><a href="samples/mock-3.pdf" download="模擬要保書3_林大同_林小芳.pdf" class="dl-btn">⬇ 模擬要保書3_林大同_林小芳.pdf</a></li></ul></li><li>下載好的檔案在電腦的「下載」資料夾<br>把三個都拖到桌面</li><li>再複製下面的提示詞 3，貼到 Code</li></ol><p class="subtle-note">這 3 份是掃描檔樣式的假要保書<br>名字、身分證字號、電話都是編的</p></section>`}]},fills:[{id:'pii_id',before:0,group:'先選好個資要怎麼記錄',ghint:['選好之後，下面的提示詞 1 會自動換成你的規則','之後 AI 整理客戶資料都會照這個規則'],label:'身分證字號',token:'【個資-身分證】',opts:['完整記錄','只記末四碼','不記錄'],def:1,say:['完整記錄','只記末四碼，前面用 * 代替，例如 ******1234','不記錄']},{id:'pii_addr',before:0,label:'地址',token:'【個資-地址】',opts:['記錄','不記錄'],def:0,say:['記錄','不記錄']},{id:'pii_card',before:0,label:'信用卡號',token:'【個資-信用卡】',opts:['只記末四碼','不記錄'],def:0,say:['只記發卡銀行和末四碼，完整號碼不要抄','不記錄']},{id:'pii_bank',before:0,label:'銀行帳號',token:'【個資-銀行】',opts:['只記末四碼','不記錄'],def:0,say:['只記銀行名稱和末四碼，完整帳號不要抄','不記錄']},{id:'pii_health',before:0,label:'健康告知',token:'【個資-健康】',opts:['記錄','不記錄'],def:1,say:['記錄','不記錄']},{id:'folder',before:2,token:'【用講的就好，例如：Google 雲端硬碟的「客戶資料」資料夾，或電腦桌面的保險資料夾】',label:'你的舊客戶資料放在哪裡？',hint:['用講的就好，不用打完整的路徑','例如：Google 雲端硬碟的「客戶資料」資料夾','或是：電腦桌面的「保險」資料夾裡的「已成交」']}],extraHtml:`<section class="lesson-box"><h4>方法 B 先把 Chrome 連上 Claude（只要做一次）</h4><ol><li>用 Chrome 打開 <a href="https://claude.com/chrome" target="_blank" rel="noopener">claude.com/chrome</a>，按「加到 Chrome」安裝 Claude in Chrome</li><li>用和電腦版同一個 Claude 帳號登入</li><li>點 Chrome 右上角的拼圖圖示，把 Claude 釘選起來</li><li>按右上角的 Claude 圖示 ①<br>右邊會打開 Claude 側邊欄 ③<br>上面多一個<b>橘色外框的「Claude」分頁</b> ②<figure class="mn-fig"><img src="images/m2-claude-chrome.png" alt="Chrome 右上角的 Claude 圖示、橘色外框的 Claude 分頁、右邊的 Claude 側邊欄" loading="lazy"><figcaption>① 右上角的 Claude 圖示　② 橘色外框的 Claude 分頁　③ Claude 側邊欄</figcaption></figure></li><li>在這個橘色外框的分頁登入業務員網站<br>進到「業績薪資 → 受理業績 → 壽險明細」→ 按「查詢」</li></ol><p class="subtle-note">只有橘色外框的分頁，Claude 才能操作<br>密碼一定要自己輸入，不要交給 AI</p></section>`,name:'檔案星',title:'舊資料歸檔',subtitle:'已成交客戶建檔',time:'50 分鐘',promise:'讓 AI 自己去翻舊資料夾、自己去業務員網站抓資料，把已成交客戶和保單整理成一份雲端「客戶總表」。',intro:'讓 AI 自己去翻舊資料夾、自己去業務員網站抓資料，把已成交客戶和保單整理成一份雲端「客戶總表」。',output:'Google 試算表「客戶總表」（已成交客戶 2～3 位，追蹤中分頁也先建好給星球 3 用）',
   prep:['先完成前言的第 0 步：Claude 已連上 Google Drive 和 Google Sheets，Code 選好「Claude」資料夾，AI 助理也自我介紹過了','請用電腦做：建檔要用 Mac 或 Windows 的 Claude 桌面版，手機 App 不能打開雲端硬碟裡的資料夾','方法 A：自己客戶的舊資料（掃描檔、PDF、照片、Word 都可以）放在雲端硬碟或電腦的資料夾，課堂上先挑 2～3 位；沒帶資料的人用網站上的 3 份模擬要保書（PDF）','方法 B：Chrome 裝好「Claude in Chrome」擴充功能（用同一個 Claude 帳號登入），上課時登得進公司的業務員網站','用 AI 整理客戶資料前，請先了解公司對個資的規定'],
   demo:['講師示範：在 Code 的「Claude」資料夾，幫 AI 助理定好客戶資料和個資的規則，建出「客戶總表」。','方法 A：告訴 AI 舊資料放在哪個資料夾，它自己翻掃描檔、文字檔，整理成已成交客戶。','方法 B：打開業務員網站的壽險明細，讓 AI 自己讀每張保單，再點進電子文件看要保書補齊資料。'],
   tasks:['打開 Code（自己按）：左上角「</>」切到 Code →「＋ 新增」→ 執行環境選「本機」→ 選擇資料夾選「Claude」（和前言第 0 步一樣）','定規則：貼上提示詞 1，AI 會在雲端建「AI助理」資料夾，把客戶資料和個資的規則加進 CLAUDE.md','建表：貼上提示詞 2，建好「客戶總表」（已成交客戶、追蹤中、設定三個分頁），打開連結看排版','方法 A｜資料夾：提示詞 3 二選一，有帶資料的在輸入框寫舊資料放在哪裡，沒帶資料的下載 3 份模擬要保書放到桌面，複製提示詞 3 貼上（沒帶資料就用模擬資料那一版），再貼提示詞 4 試做一位、用點的回答它的選擇題，沒問題再貼提示詞 5 整理另外 1～2 位','方法 B｜業務員網站：照下面「方法 B 先把 Chrome 連上 Claude」的步驟，按 Chrome 右上角的 Claude 圖示，在橘色外框的分頁自己登入業務員網站，進到「業績薪資 → 受理業績 → 壽險明細」→ 按「查詢」，停在查詢結果這一頁，再回到 Code 貼提示詞 6','核對：打開「客戶總表」的「已成交客戶」，日期和金額和原始資料對一遍'],
@@ -55,11 +55,12 @@ const missions = [
 ・問我問題時盡量做成可以點選的選擇題（給 2～4 個選項），需要我自己寫的再留空格讓我打字
 ・不要修改、移動或刪除我原本的客戶檔案
 ・個資記錄規則：
-   - 身分證字號：讀到時先停下來問我這次要不要記錄，由我決定
-   - 地址：讀到時先停下來問我這次要不要記錄，由我決定
-   - 信用卡號：只記發卡銀行和末四碼，完整號碼不要抄
-   - 銀行帳號：讀到時先停下來問我這次要不要記錄，由我決定
-   - 健康告知：讀到時先停下來問我這次要不要記錄，由我決定
+   - 身分證字號：【個資-身分證】
+   - 地址：【個資-地址】
+   - 信用卡號：【個資-信用卡】
+   - 銀行帳號：【個資-銀行】
+   - 健康告知：【個資-健康】
+   - 選「不記錄」的，客戶總表不開這一欄，回覆裡也不要顯示
 
 做完後用三行告訴我你做了什麼。`},{name:'提示詞 2｜建立客戶總表',text:`用 Google Sheets 連接器建一個 Google 試算表，檔名「客戶總表」，放在雲端的「AI助理」資料夾。
 
@@ -128,13 +129,13 @@ const missions = [
 3. 根據要保書裡的詳細資料，把這張保單補齊；下一次週年日用起保日算。
 4. 課堂時間有限，先從查詢結果裡隨便挑 3 位客戶就好，告訴我你挑了誰。先做第 1 位給我核對，沒問題再做另外 2 位。
 5. 網站只能看，不要按任何修改、送出、刪除的按鈕；不要幫我登入、不要輸入或記住密碼，網站登出了就停下來叫我重新登入。
-6. 個資照 CLAUDE.md 的規則：身分證字號、收費地址、健康告知先問我要不要記。總業績是我自己的業績，不用記進客戶總表。
+6. 身分證字號、收費地址、健康告知照 CLAUDE.md 的個資記錄規則，選「不記錄」的就不要抄。總業績是我自己的業績，不用記進客戶總表。
 7. 同一位客戶已經在表裡（例如方法 A 做過的），就對到同一位，不要重複建；同一張保單兩邊都有，以網站的資料為準。
 
 最後把這次的操作步驟寫進 CLAUDE.md，之後我只要說「去業務員網站更新已成交客戶」，你就照這個做。`}],
   guideTitle:'遇到問題',guide:['AI 做事時出現紅色「失敗」：那是它一邊試一邊想的過程，看最後的結果就好；最後說做不到，直接問它「剛剛哪裡失敗？要我做什麼？」','找不到 Claude 資料夾：不要用視窗右上角的搜尋框，從視窗最左邊「本機 → Google Drive」一層一層點進去；左邊沒有 Google Drive，代表雲端硬碟電腦版還沒裝好或還沒登入','它做完問了一堆細節問題：回它「這個等試做時再問我」','方法 B 它說讀不到網頁：業務員網站要開在橘色外框的「Claude」分頁裡，一般分頁 Claude 動不了；先按 Chrome 右上角的 Claude 圖示，在跳出來的分頁重新登入','方法 B 在 Code 怎麼樣都讀不到：改在 Chrome 右邊的 Claude 側邊欄貼提示詞 6，請它把結果整理好後，再回 Code 請它寫進客戶總表','方法 B 網站登出了：自己重新登入，回到「業績薪資 → 受理業績 → 壽險明細」按查詢，再跟它說「我重新登入了，繼續」','它整理錯了：直接說哪裡錯，再加一句「請寫進 CLAUDE.md，以後照這樣做」'],
   samples:[],
-  checks:['Claude 已連上 Google Drive 和 Google Sheets','雲端的「Claude」資料夾裡有 CLAUDE.md 和「AI助理」資料夾','「客戶總表」建好：已成交客戶、追蹤中、設定三個分頁','方法 A：從資料夾整理好 2～3 位已成交客戶','方法 B：從業務員網站整理好至少 1 張保單','日期和金額，我和原始資料核對過'],optional:4,optionalLabel:'我沒有業務員網站的帳號，方法 B 今天先不做',tip:'用 AI 整理客戶資料前，請先了解公司對個資的規定。客戶資料只放在你自己的 Google 雲端硬碟；身分證字號、地址、健康告知預設「每次先問我」，信用卡只記末四碼。業務員網站一定要自己登入，密碼不要交給 AI。'},
+  checks:['Claude 已連上 Google Drive 和 Google Sheets','雲端的「Claude」資料夾裡有 CLAUDE.md 和「AI助理」資料夾','「客戶總表」建好：已成交客戶、追蹤中、設定三個分頁','方法 A：從資料夾整理好 2～3 位已成交客戶','方法 B：從業務員網站整理好至少 1 張保單','日期和金額，我和原始資料核對過'],optional:4,optionalLabel:'我沒有業務員網站的帳號，方法 B 今天先不做',tip:'用 AI 整理客戶資料前，請先了解公司對個資的規定。客戶資料只放在你自己的 Google 雲端硬碟；身分證字號、地址、信用卡、銀行帳號、健康告知怎麼記，在提示詞 1 上方自己選。業務員網站一定要自己登入，密碼不要交給 AI。'},
   {id:'crm',name:'導航星',title:'AI 客戶記錄',subtitle:'一句話記錄＋自動提醒',time:'40 分鐘',picker:'sched',promise:'見完客戶講一句話，AI 就幫你記進客戶總表；追蹤中的客戶該約了、保單週年、客戶生日，時間到了都會推播到手機。',intro:'見完客戶講一句話，AI 就幫你記進客戶總表；追蹤中的客戶該約了、保單週年、客戶生日，時間到了都會推播到手機。',output:'「追蹤中」記好 2 位客戶、一個管全部的提醒排程，以及一次用手機記錄',
   prep:['先完成星球 2：雲端的「客戶總表」已經有已成交客戶、追蹤中、設定三個分頁','電腦打開 Code 選「Claude」資料夾（和星球 2 一樣），用來定規則、設排程','手機 Claude App 用同一個帳號登入，允許通知','想好最近見過或線上聊過的 1～2 位客戶；沒有的話用下方的會後回報範例'],
   demo:['講師示範：見完客戶，打開 Claude 講一句話，記進客戶總表的「追蹤中」。','沒有約下次見面的客戶，AI 自動把下次聯絡日設在 7 天後。','示範一個排程同時提醒追蹤中客戶、保單週年、客戶生日，推播到手機。'],
