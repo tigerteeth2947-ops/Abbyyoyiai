@@ -176,7 +176,7 @@ const missions = [
 ・個資照原本 CLAUDE.md 的規則
 
 做完後用三行告訴我你做了什麼。`},{name:'提示詞 2｜開場白（手機、電腦都用這個）',text:`先用 Google Drive 連接器讀我雲端硬碟「Claude」資料夾裡的 CLAUDE.md，照裡面的規則做。
-接下來我要記錄客戶：`},{name:'提示詞 3｜開啟提醒（一個排程管全部）',text:`幫我建一個 Claude 雲端排程（電腦關機也要能跑），排程要掛上 Google Drive 連接器。
+接下來我要記錄客戶：`},{name:'提示詞 3｜開啟提醒（一個排程管全部）',post:`<section class="lesson-box"><h4>排程建好後：一定要幫排程開連接器</h4><p>Claude 本身連好 Google Drive、Sheets 還不夠<br>排程要另外再開一次<br>沒開的話，排程讀不到、也改不了客戶總表<br>你回覆「某某改約 1/20」，它也寫不進去</p><ol><li>Claude 左邊選單「您的資料庫」→ 上面的「已排程」<br>找到「客戶提醒」，按名稱旁邊的「⋯」→「編輯」<figure class="mn-fig"><img src="images/m3-sched-edit.png" alt="已排程分頁，客戶提醒旁的⋯選單裡的編輯" loading="lazy"><figcaption>① 已排程　② 客戶提醒旁邊的「⋯」　③ 編輯（其他排程已打馬賽克）</figcaption></figure></li><li>捲到最下面，按「新增連接器」<br>選 Google Drive<br>再按一次「新增連接器」，選 Google Sheets<figure class="mn-fig"><img src="images/m3-sched-add.png" alt="新增連接器選單裡的 Google Drive、Google Sheets" loading="lazy"><figcaption>① 新增連接器　② 選 Google Drive，再選 Google Sheets</figcaption></figure></li><li>確認「進階設定 → 連接器」下面有 Google Sheets 和 Google Drive<br>按右下角「儲存變更」<figure class="mn-fig"><img src="images/m3-sched-save.png" alt="連接器列出 Google Sheets、Google Drive，按儲存變更" loading="lazy"><figcaption>① 連接器　② 出現 Google Sheets、Google Drive　③ 儲存變更</figcaption></figure></li></ol><p class="subtle-note">之後回覆提醒、請它改約訪日期，就會直接寫進客戶總表<br>回覆完看一下它有沒有說改了哪一格</p></section>`,text:`幫我建一個 Claude 雲端排程（電腦關機也要能跑），排程要掛上 Google Drive 和 Google Sheets 連接器（建好後我會自己到排程的「編輯」確認有沒有開）。
 
 時間：【排程時間】。
 
@@ -190,6 +190,7 @@ const missions = [
 3. 推播裡的客戶依客戶級別排，A 級在最前面。整理成一則手機推播：先用 ToolSearch 查詢 select:PushNotification 載入工具，再呼叫 PushNotification，status 用 "proactive"，訊息開頭寫「客戶提醒：」。每位客戶一行，附上下一步要做什麼。
 4. 推播只寫客戶名字和事項，不放身分證字號、卡號、帳號、地址。
 5. 沒有任何要提醒的事，就不用發推播。
+6. 我回覆這則提醒時（例如「陳美華沒約成，改成 1/20」），直接更新客戶總表，改完跟我說改了誰、哪一格。
 
 建好後，另外設一個 1 分鐘後執行一次的測試推播（只跑一次），訊息寫「客戶提醒：測試成功」。我會先離開 Claude 畫面、把手機鎖屏，等 1～2 分鐘看有沒有收到。
 如果排程讀不到試算表，一步一步教我到 claude.ai/code/routines 怎麼設定。
