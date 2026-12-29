@@ -10,14 +10,16 @@ const MN_STYLES=['簡約','高質感','華麗','樸素'];
 const MN_DAYS=['一','二','三','四','五','六','日'];
 const MN_REPO='ai-daily-news';
 const MN_HF_SVGS=["<svg class=\"hf\" viewBox=\"0 0 680 280\" role=\"img\" aria-label=\"Hugging Face 設定頁：左邊 Access Tokens，右邊 Create new token 按鈕\">\n<rect class=\"bg\" width=\"680\" height=\"280\" rx=\"10\"/><rect class=\"bar\" width=\"680\" height=\"44\" rx=\"10\"/><line class=\"ln\" x1=\"0\" y1=\"44\" x2=\"680\" y2=\"44\"/>\n<text class=\"t\" x=\"18\" y=\"28\" font-size=\"15\" font-weight=\"700\">🤗 Hugging Face</text><circle cx=\"636\" cy=\"24\" r=\"12\" fill=\"#c7d2fe\"/>\n<rect x=\"619\" y=\"7\" width=\"34\" height=\"34\" rx=\"17\" class=\"ring\"/><circle class=\"dot\" cx=\"653\" cy=\"11\" r=\"9\"/><text class=\"dott\" x=\"649\" y=\"15\" font-size=\"11\">1</text>\n<line class=\"ln\" x1=\"190\" y1=\"44\" x2=\"190\" y2=\"280\"/>\n<text class=\"d\" x=\"20\" y=\"74\" font-size=\"13\">Profile</text><text class=\"d\" x=\"20\" y=\"102\" font-size=\"13\">Account</text><text class=\"d\" x=\"20\" y=\"130\" font-size=\"13\">Notifications</text>\n<rect class=\"sel\" x=\"10\" y=\"142\" width=\"170\" height=\"28\" rx=\"6\"/><text class=\"t\" x=\"20\" y=\"161\" font-size=\"13\" font-weight=\"700\">Access Tokens</text>\n<rect x=\"8\" y=\"140\" width=\"174\" height=\"32\" rx=\"7\" class=\"ring\"/><circle class=\"dot\" cx=\"182\" cy=\"142\" r=\"9\"/><text class=\"dott\" x=\"178\" y=\"146\" font-size=\"11\">2</text>\n<text class=\"d\" x=\"20\" y=\"190\" font-size=\"13\">Billing</text>\n<text class=\"t\" x=\"214\" y=\"80\" font-size=\"18\" font-weight=\"700\">Access Tokens</text>\n<text class=\"d\" x=\"214\" y=\"104\" font-size=\"12\">User Access Tokens</text>\n<rect class=\"btn\" x=\"214\" y=\"124\" width=\"170\" height=\"34\" rx=\"8\"/><text class=\"btnt\" x=\"232\" y=\"146\" font-size=\"13\">+ Create new token</text>\n<rect x=\"210\" y=\"120\" width=\"178\" height=\"42\" rx=\"10\" class=\"ring\"/><circle class=\"dot\" cx=\"388\" cy=\"122\" r=\"9\"/><text class=\"dott\" x=\"384\" y=\"126\" font-size=\"11\">3</text>\n</svg>", "<svg class=\"hf\" viewBox=\"0 0 680 230\" role=\"img\" aria-label=\"建立金鑰頁面：選 Read，填名稱，按 Create token\">\n<rect class=\"bg\" width=\"680\" height=\"230\" rx=\"10\"/>\n<text class=\"t\" x=\"24\" y=\"40\" font-size=\"17\" font-weight=\"700\">Create new Access Token</text>\n<text class=\"d\" x=\"24\" y=\"72\" font-size=\"12\">Token type</text>\n<rect x=\"24\" y=\"82\" width=\"300\" height=\"34\" rx=\"8\" fill=\"#f3f4f6\"/>\n<text class=\"d\" x=\"40\" y=\"104\" font-size=\"13\">Fine-grained</text>\n<rect x=\"130\" y=\"86\" width=\"80\" height=\"26\" rx=\"6\" fill=\"#fff\" stroke=\"#d1d5db\"/><text class=\"t\" x=\"153\" y=\"104\" font-size=\"13\" font-weight=\"700\">Read</text>\n<text class=\"d\" x=\"240\" y=\"104\" font-size=\"13\">Write</text>\n<rect x=\"126\" y=\"82\" width=\"88\" height=\"34\" rx=\"8\" class=\"ring\"/><circle class=\"dot\" cx=\"214\" cy=\"84\" r=\"9\"/><text class=\"dott\" x=\"210\" y=\"88\" font-size=\"11\">4</text>\n<text class=\"d\" x=\"24\" y=\"146\" font-size=\"12\">Token name</text>\n<rect x=\"24\" y=\"154\" width=\"300\" height=\"32\" rx=\"6\" fill=\"#fff\" stroke=\"#d1d5db\"/><text class=\"t\" x=\"36\" y=\"175\" font-size=\"13\">claude</text>\n<rect class=\"btn\" x=\"520\" y=\"174\" width=\"130\" height=\"34\" rx=\"8\"/><text class=\"btnt\" x=\"543\" y=\"196\" font-size=\"13\">Create token</text>\n<rect x=\"516\" y=\"170\" width=\"138\" height=\"42\" rx=\"10\" class=\"ring\"/><circle class=\"dot\" cx=\"654\" cy=\"172\" r=\"9\"/><text class=\"dott\" x=\"650\" y=\"176\" font-size=\"11\">5</text>\n</svg>"];
-let mn={topics:MN_TOPICS.slice(),brand:'',colors:['米白','金色'],style:'簡約',vote:'yes',days:['一','二','三','四','五'],time:'07:30'};
+let mn={topics:MN_TOPICS.slice(),brand:'',colors:['米白','金色'],colorCustom:'',style:'簡約',styleCustom:'',vote:'yes',days:['一','二','三','四','五'],time:'07:30'};
 try{Object.assign(mn,JSON.parse(localStorage.getItem(MN_KEY)||'{}')||{})}catch{}
 function mnSave(){try{localStorage.setItem(MN_KEY,JSON.stringify(mn))}catch{}}
 
 function mnPrompts(){
   const topics=(mn.topics.length?MN_TOPICS.filter(t=>mn.topics.includes(t)):MN_TOPICS).join('、');
   const brand=(mn.brand||'').trim()||'【你的 IG 帳號或品牌名稱】';
-  const colors=(mn.colors.length?MN_COLORS.filter(c=>mn.colors.includes(c)):['米白','金色']).join('、');
+  const cc=(mn.colorCustom||'').trim(),scu=(mn.styleCustom||'').trim();
+  const colors=[...(mn.colors.length||!cc?(mn.colors.length?MN_COLORS.filter(c=>mn.colors.includes(c)):['米白','金色']):[]),...(cc?[cc]:[])].join('、');
+  const style=scu||mn.style;
   const vote=mn.vote==='yes';
   const ds=MN_DAYS.filter(d=>(mn.days||[]).includes(d));
   let when;
@@ -40,7 +42,7 @@ function mnPrompts(){
 '・用「工具/AI生圖.sh」生成背景圖（768 × 1152）。生好後自己看一次：主題對不對、有沒有亂碼的招牌字，有就改提示詞重生，最多 3 次\n'+
 '・把背景放大到 1080 × 1920（9:16 直式）當底，加一層深色漸層讓字看得清楚\n'+
 '・圖上要有：醒目的大標、一段精簡的白話說明、日期和新聞來源，右下角放「'+brand+'」，角落小字標「圖片：AI 生成示意」\n'+
-'・配色：'+colors+'；風格：'+mn.style+'\n'+
+'・配色：'+colors+'；風格：'+style+'\n'+
 (vote?'・中間偏下留一塊空白，讓我在 IG 放投票貼紙\n':'')+
 '・用台灣繁體中文，字要大，手機上看得清楚，中文不能出現亂碼或方框\n'+
 '・只用新聞裡查得到的數字，不要自己加\n'+
@@ -82,7 +84,9 @@ function morningPickerHtml(){
   <div class="s0-row"><b>新聞範圍（可複選）</b>${mnChips('topics',MN_TOPICS,t=>mn.topics.includes(t),'checkbox')}</div>
   <div class="s0-fields"><label><span>你的 IG 帳號或品牌名稱</span><input type="text" id="mn-brand" placeholder="例如：@yoyi_finance" autocomplete="off"></label></div>
   <div class="s0-row"><b>配色（可複選）</b>${mnChips('colors',MN_COLORS,c=>mn.colors.includes(c),'checkbox')}</div>
+  <div class="s0-fields"><label><span>想要別的配色？自己寫（可以不填）</span><input type="text" id="mn-color-custom" placeholder="例如：莫蘭迪綠、品牌色 #1E3A5F" autocomplete="off"></label></div>
   <div class="s0-row"><b>風格</b>${mnChips('style',MN_STYLES,s=>s===mn.style,'radio')}</div>
+  <div class="s0-fields"><label><span>想要別的風格？自己寫（填了就用你寫的）</span><input type="text" id="mn-style-custom" placeholder="例如：雜誌封面感、日系清新、科技感" autocomplete="off"></label></div>
   <div class="s0-row"><b>IG 投票貼紙</b><div class="s0-seg"><label><input type="radio" name="mn-vote" value="yes" ${mn.vote==='yes'?'checked':''}><span>圖上留空間放投票</span></label><label><input type="radio" name="mn-vote" value="no" ${mn.vote!=='yes'?'checked':''}><span>不用</span></label></div></div>
   <div class="s0-row"><b>每日排程：哪幾天</b>${mnChips('days',MN_DAYS,d=>(mn.days||[]).includes(d),'checkbox')}</div>
   <div class="s0-fields"><label><span>每日排程：幾點</span><input type="time" id="mn-time" step="300"></label></div>
@@ -250,6 +254,7 @@ function morningBind(m){
   document.querySelectorAll('input[name="mn-style"]').forEach(r=>r.onchange=()=>{mn.style=r.value;refresh()});
   document.querySelectorAll('input[name="mn-vote"]').forEach(r=>r.onchange=()=>{mn.vote=r.value;refresh()});
   const tm=document.getElementById('mn-time');if(tm){tm.value=mn.time||'07:30';tm.oninput=()=>{if(tm.value){mn.time=tm.value;refresh()}}}
+  [['mn-color-custom','colorCustom'],['mn-style-custom','styleCustom']].forEach(([id,k])=>{const el=document.getElementById(id);if(el){el.value=mn[k]||'';el.oninput=()=>{mn[k]=el.value;refresh()}}});
   const b=document.getElementById('mn-brand');if(b){b.value=mn.brand||'';b.oninput=()=>{mn.brand=b.value;refresh()}}
 }
 
